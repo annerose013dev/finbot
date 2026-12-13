@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Фінанси</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root {
+  --bg: var(--tg-theme-secondary-bg-color, #f1f2f6);
+  --card: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #ffffff));
+  --text: var(--tg-theme-text-color, #15171c);
+  --hint: var(--tg-theme-hint-color, #8a8f9c);
+  --accent: var(--tg-theme-button-color, #2e7d5b);
+  --accent-text: var(--tg-theme-button-text-color, #ffffff);
+  --link: var(--tg-theme-link-color, var(--accent));
+  --danger: var(--tg-theme-destructive-text-color, #e0484d);
+  --line: color-mix(in srgb, var(--hint) 22%, transparent);
+  --soft: color-mix(in srgb, var(--hint) 12%, transparent);
+  --plus: #1f9d6b;
+  --minus: #e0484d;
+  --blue: #3b7ddd;
+  --radius: 18px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); min-height: 100vh; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 14px 14px 0; }
+
+/* шапка */
+.top { display: flex; align-items: center; gap: 10px; padding: 6px 2px 14px; }
+.top h1 { margin: 0; font-size: 22px; font-weight: 700; flex: 1; letter-spacing: -.3px; }
+.top .sub { color: var(--hint); font-size: 13px; font-weight: 500; display: block; letter-spacing: 0; }
+.iconbtn { width: 38px; height: 38px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: 17px; }
+.iconbtn.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* картки */
+.card { background: var(--card); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+.card h3 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: var(--hint); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+.card h3 a, .card h3 button { text-transform: none; letter-spacing: 0; color: var(--link); font-size: 14px; font-weight: 500; text-decoration: none; }
+.hero { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #000)); color: var(--accent-text); }
+.hero .label { opacity: .8; font-size: 14px; }
+.hero .big { font-size: 34px; font-weight: 750; letter-spacing: -.8px; margin: 2px 0 12px; }
+.hero .row { display: flex; gap: 8px; }
+.hero .pill { flex: 1; background: rgba(255,255,255,.16); border-radius: 12px; padding: 8px 10px; font-size: 13px; }
+.hero .pill b { display: block; font-size: 16px; }
+.neg { color: var(--minus) !important; }
+.hero .neg { color: #ffd1d1 !important; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { background: var(--soft); border-radius: 14px; padding: 10px 12px; }
+.tile span { color: var(--hint); font-size: 12.5px; display: block; }
+.tile b { font-size: 17px; }
+
+.list { margin: 0 -4px; }
+.item { display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-radius: 12px; width: 100%; text-align: left; }
+.item:active { background: var(--soft); }
+.ava { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 19px; flex: none; }
+.item .mid { flex: 1; min-width: 0; }
+.item .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .s { color: var(--hint); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .amt { font-weight: 650; white-space: nowrap; }
+.plus { color: var(--plus); } .minus { color: var(--minus); } .blue { color: var(--blue); }
+.day { color: var(--hint); font-size: 13px; font-weight: 600; padding: 12px 4px 2px; }
+.empty { color: var(--hint); text-align: center; padding: 26px 10px; }
+
+.bar { height: 7px; border-radius: 4px; background: var(--soft); overflow: hidden; margin-top: 6px; }
+.bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.kv { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
+.kv span { color: var(--hint); }
+
+/* фішки */
+.chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; flex-wrap: nowrap; }
+.chips.wrapc { flex-wrap: wrap; overflow: visible; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { white-space: nowrap; padding: 8px 13px; border-radius: 999px; background: var(--card); font-size: 14px; font-weight: 500; border: 1.5px solid transparent; }
+.sheet .chip, .card .chip { background: var(--soft); }
+.chip.on { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.chip small { color: var(--hint); font-weight: 500; }
+.seg { display: flex; background: var(--soft); border-radius: 13px; padding: 3px; gap: 3px; }
+.seg button { flex: 1; padding: 9px 6px; border-radius: 10px; font-weight: 600; font-size: 14px; color: var(--hint); }
+.seg button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.seg button small { display: block; font-weight: 500; font-size: 12px; color: var(--hint); }
+
+.search { width: 100%; padding: 11px 14px; border-radius: 13px; border: 0; background: var(--card); outline: none; margin-bottom: 10px; }
+
+/* нижнє меню */
+nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line);
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); display: flex; justify-content: space-around; align-items: flex-end; z-index: 5; }
+nav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11.5px; color: var(--hint); font-weight: 600; padding: 4px 0; }
+nav button .i { font-size: 21px; line-height: 1; filter: grayscale(1); opacity: .7; }
+nav button.on { color: var(--accent); }
+nav button.on .i { filter: none; opacity: 1; }
+nav .fab { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--accent); color: var(--accent-text); font-size: 32px; font-weight: 400;
+  display: grid; place-items: center; margin: -26px 6px 2px; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 45%, transparent); }
+
+/* нижній аркуш */
+.shade { position: fixed; inset: 0; background: rgba(0,0,0,.38); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10; }
+.shade.on { opacity: 1; pointer-events: auto; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 92vh; overflow-y: auto; background: var(--card); border-radius: 22px 22px 0 0;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .25s cubic-bezier(.2,.8,.2,1); z-index: 11; }
+.sheet.on { transform: none; }
+.sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 12px; }
+.sheet h2 { margin: 0 0 12px; font-size: 19px; }
+.inner { max-width: 560px; margin: 0 auto; }
+.field { margin: 14px 0 0; }
+.field > label { display: block; color: var(--hint); font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+.amount { display: flex; align-items: baseline; gap: 6px; border-bottom: 2px solid var(--line); padding: 4px 2px 6px; }
+.amount:focus-within { border-color: var(--accent); }
+.amount input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font-size: 34px; font-weight: 700; letter-spacing: -.5px; }
+.amount span { color: var(--hint); font-size: 18px; font-weight: 600; }
+.text { width: 100%; border: 0; outline: none; background: var(--soft); border-radius: 13px; padding: 12px 14px; }
+.hintline { color: var(--hint); font-size: 13px; margin-top: 7px; }
+.btn { width: 100%; padding: 15px; border-radius: 14px; background: var(--accent); color: var(--accent-text); font-weight: 700; font-size: 16px; margin-top: 18px; }
+.btn:disabled { opacity: .5; }
+.btn.danger { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
+.btn.ghost { background: var(--soft); color: var(--text); }
+.dates { display: flex; gap: 8px; margin-top: 10px; }
+.dates input { flex: 1; min-width: 0; border: 0; border-radius: 12px; padding: 10px; background: var(--card); }
+
+/* діаграма */
+.donut { display: flex; gap: 14px; align-items: center; }
+.donut svg { flex: none; }
+.legend { flex: 1; min-width: 0; font-size: 13.5px; }
+.legend div { display: flex; align-items: center; gap: 7px; padding: 2px 0; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.legend span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); background: rgba(20,22,28,.92); color: #fff;
+  padding: 10px 16px; border-radius: 13px; font-size: 14px; opacity: 0; transition: .25s; z-index: 20; max-width: 88vw; text-align: center; pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.screen { text-align: center; padding: 70px 24px; color: var(--hint); }
+.screen b { display: block; color: var(--text); font-size: 18px; margin: 12px 0 6px; }
+.skel { height: 120px; border-radius: var(--radius); background: linear-gradient(90deg, var(--card), var(--soft), var(--card)); background-size: 200% 100%; animation: sk 1.2s infinite; margin-bottom: 12px; }
+@keyframes sk { to { background-position: -200% 0; } }
+.demo { background: #ffe9a8; color: #5c4400; font-size: 12.5px; text-align: center; padding: 5px; border-radius: 10px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="skel"></div><div class="skel" style="height:80px"></div><div class="skel"></div></div>
+
+<nav id="nav">
+  <button data-tab="home" class="on"><span class="i">🏠</span>Головна</button>
+  <button data-tab="history"><span class="i">🧾</span>Історія</button>
+  <button class="fab" id="fab" aria-label="Додати">＋</button>
+  <button data-tab="reports"><span class="i">📊</span>Звіти</button>
+  <button data-tab="people"><span class="i">👥</span>ЗП</button>
+</nav>
+<div class="shade" id="shade"></div>
+<div class="sheet" id="sheet"><div class="inner" id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const tg = window.Telegram && window.Telegram.WebApp;
+const params = new URLSearchParams(location.search);
+const API_ID = params.get('api');
+const DEMO = params.has('demo') || (!API_ID && !(tg && tg.initData));
+const API = API_ID ? 'https://script.google.com/macros/s/' + API_ID + '/exec' : null;
+
+let S = null;            // стан із сервера
+let tab = 'home';
+let hist = { q: '', f: 'all' };
+let rep = { p: 'month', from: '', to: '', withOwn: false };
+let F = null;            // форма додавання
+let busy = false;
+
+const KIND = {
+  expense: { t: 'Витрата', i: '➖', c: 'minus', bg: '#fde8e8' }, own: { t: 'Витрата з ЗП', i: '👛', c: 'minus', bg: '#fdeedd' },
+  income: { t: 'Прихід', i: '➕', c: 'plus', bg: '#e2f6ec' }, salary: { t: 'ЗП', i: '👤', c: 'blue', bg: '#e4eefc' },
+  transfer: { t: 'Переказ', i: '🔁', c: '', bg: '#ececf2' }, owntransfer: { t: 'Переказ ЗП', i: '🔁', c: '', bg: '#ececf2' },
+  save: { t: 'Відкладено', i: '🐷', c: '', bg: '#fbe7f1' }, unsave: { t: 'Знято з накопичень', i: '🐷', c: '', bg: '#fbe7f1' },
+};
+const ML = { cash: '💵 Готівка', card: '💳 Картка' };
+const MI = { cash: '💵', card: '💳' };
+const COLORS = ['#2e7d5b', '#3b7ddd', '#e8973a', '#d9534f', '#8e6bd6', '#1fa2a8', '#c9a227', '#d6589f', '#6b8e23', '#7a8699', '#b5651d', '#4c6ef5'];
+
+// ---------- утиліти ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function fmt(c, cur = true) {
+  c = Math.round(c || 0);
+  const neg = c < 0, a = Math.abs(c);
+  let s = String(Math.floor(a / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  if (a % 100) s += ',' + String(a % 100).padStart(2, '0');
+  return (neg ? '−' : '') + s + (cur ? ' ' + ((S && S.currency) || 'грн') : '');
+}
+const sum = d => (d.cash || 0) + (d.card || 0);
+const pad = n => String(n).padStart(2, '0');
+const dkey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const MONTHS = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+const MONTHS1 = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+function dayLabel(k) {
+  const t = dkey(new Date()), y = dkey(new Date(Date.now() - 864e5));
+  if (k === t) return 'Сьогодні';
+  if (k === y) return 'Вчора';
+  const [yy, mm, dd] = k.split('-').map(Number);
+  return dd + ' ' + MONTHS[mm - 1] + (yy !== new Date().getFullYear() ? ' ' + yy : '');
+}
+const hm = ts => { const d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+function parseAmount(v) {
+  const m = /^(\d+(?:[.,]\d{1,2})?)(к|k|тис)?$/i.exec(String(v).replace(/[\s ]/g, ''));
+  if (!m) return null;
+  const c = Math.round(parseFloat(m[1].replace(',', '.')) * (m[2] ? 1000 : 1) * 100);
+  return c > 0 ? c : null;
+}
+function haptic(t) { try { if (!tg) return; if (t === 'ok' || t === 'err') tg.HapticFeedback.notificationOccurred(t === 'ok' ? 'success' : 'error'); else tg.HapticFeedback.selectionChanged(); } catch (e) {} }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); }
+function confirmBox(text) {
+  return new Promise(res => { if (tg && tg.showConfirm && tg.initData) tg.showConfirm(text, res); else res(window.confirm(text)); });
+}
+const op = a => ({ id: a[0], ts: a[1], kind: a[2], amount: a[3], method: a[4], to: a[5] || (a[4] === 'cash' ? 'card' : 'cash'), cat: a[6], member: a[7], pot: a[8], comment: a[9], author: a[10], authorId: a[11] });
+const meM = () => S.members.find(m => m.id === S.me.id) || { wallet: { rest: 0, cash: 0, card: 0, paid: 0, spent: 0 } };
+
+// ---------- сервер ----------
+async function api(action, body = {}) {
+  if (DEMO) return demoApi(action, body);
+  const r = await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ initData: tg.initData, action }, body)) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error);
+  return j.data;
+}
+async function load(quiet) {
+  const b = $('#refresh'); if (b) b.classList.add('spin');
+  try { const d = await api('state'); S = d.state; render(); }
+  catch (e) { if (!quiet || !S) showError(e); }
+  finally { const b2 = $('#refresh'); if (b2) b2.classList.remove('spin'); }
+}
+function showError(e) {
+  const msg = String(e && e.message || e);
+  let t = 'Не вдалося завантажити', d = esc(msg);
+  if (msg === 'AUTH') { t = 'Відкрийте застосунок через Telegram'; d = 'Натисніть кнопку «📱 Застосунок» у групі з ботом.'; }
+  else if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) d = 'Немає зв\'язку з таблицею. Перевірте інтернет і спробуйте ще раз.';
+  $('#app').innerHTML = `<div class="screen">😕<b>${t}</b>${d}<br><br><button class="btn ghost" onclick="load()">Спробувати ще раз</button></div>`;
+}
+
+// ---------- головна ----------
+function render() {
+  document.querySelectorAll('nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  const top = `<div class="top"><h1><span class="sub">Привіт, ${esc(S.me.name.split(' ')[0])} 👋</span>${{ home: 'Фінанси', history: 'Історія', reports: 'Звіти', people: 'Зарплати' }[tab]}</h1>
+    <button class="iconbtn" id="refresh" onclick="load()" aria-label="Оновити">↻</button></div>` + (DEMO ? '<div class="demo">Демо-режим: вигадані дані, нічого не зберігається</div>' : '');
+  $('#app').innerHTML = top + ({ home: viewHome, history: viewHistory, reports: viewReports, people: viewPeople }[tab])();
+  if (tab === 'history') { const s = $('#q'); if (s && hist.focus) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }
+}
+
+function viewHome() {
+  const f = S.fund, me = meM(), w = me.wallet;
+  const pots = Object.keys(S.pots).filter(n => sum(S.pots[n])).sort();
+  const potsTotal = pots.reduce((s, n) => s + sum(S.pots[n]), 0);
+  const ops = S.ops.map(op), now = new Date(), mk = now.getFullYear() + '-' + pad(now.getMonth() + 1);
+  let inc = 0, exp = 0, sal = 0;
+  ops.forEach(o => { if (dkey(new Date(o.ts)).slice(0, 7) !== mk) return; if (o.kind === 'income') inc += o.amount; else if (o.kind === 'expense') exp += o.amount; else if (o.kind === 'salary') sal += o.amount; });
+  let h = `<div class="card hero"><div class="label">🏦 Каса — вільні гроші</div><div class="big ${sum(f) < 0 ? 'neg' : ''}">${fmt(sum(f))}</div>
+    <div class="row"><div class="pill">💳 Картка<b class="${f.card < 0 ? 'neg' : ''}">${fmt(f.card)}</b></div><div class="pill">💵 Готівка<b class="${f.cash < 0 ? 'neg' : ''}">${fmt(f.cash)}</b></div></div></div>`;
+  h += `<div class="card"><h3>${MONTHS1[now.getMonth()]} <button onclick="go('reports')">Звіт →</button></h3><div class="grid2">
+    <div class="tile"><span>➕ Прихід</span><b class="plus">${fmt(inc)}</b></div><div class="tile"><span>➖ Витрати з каси</span><b class="minus">${fmt(exp)}</b></div>
+    <div class="tile"><span>👤 ЗП видано</span><b class="blue">${fmt(sal)}</b></div><div class="tile"><span>📈 Різниця</span><b>${fmt(inc - exp - sal)}</b></div></div></div>`;
+  if (w.paid || w.spent) {
+    h += `<div class="card"><h3>👛 Моя ЗП на руках</h3><div style="font-size:24px;font-weight:700" class="${w.rest < 0 ? 'neg' : ''}">${fmt(w.rest)}</div>
+      <div class="hintline">💳 ${fmt(w.card)} · 💵 ${fmt(w.cash)} · видано ${fmt(w.paid)}, витрачено ${fmt(w.spent)}</div></div>`;
+  }
+  h += `<div class="card"><h3>🐷 Накопичення <button onclick="openAdd('pot')">＋ Відкласти</button></h3>` +
+    (pots.length ? pots.map(n => `<div class="kv"><span>${esc(n)}</span><b>${fmt(sum(S.pots[n]))}</b></div>`).join('') + (pots.length > 1 ? `<div class="kv" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><span>Разом</span><b>${fmt(potsTotal)}</b></div>` : '')
+      : '<div class="hintline" style="margin:0">Поки порожньо.</div>') + '</div>';
+  const last = ops.slice(-6).reverse();
+  h += `<div class="card"><h3>Останні записи <button onclick="go('history')">Усі →</button></h3><div class="list">${last.length ? last.map(itemHtml).join('') : '<div class="empty">Записів ще немає. Натисніть ＋ внизу.</div>'}</div></div>`;
+  h += `<div class="hintline" style="text-align:center;margin:4px 0 14px"><a href="#" onclick="openSheetUrl();return false" style="color:var(--link)">📋 Відкрити Google-таблицю</a></div>`;
+  return h;
+}
+
+function opTitle(o) {
+  if (o.kind === 'expense' || o.kind === 'own') return o.cat || 'Витрата';
+  if (o.kind === 'salary') return 'ЗП · ' + o.member;
+  if (o.kind === 'transfer') return 'Переказ ' + MI[o.method] + '→' + MI[o.to];
+  if (o.kind === 'owntransfer') return 'Переказ ЗП ' + MI[o.method] + '→' + MI[o.to];
+  if (o.kind === 'save') return 'Відкладено «' + o.pot + '»';
+  if (o.kind === 'unsave') return 'Знято з «' + o.pot + '»';
+  return KIND[o.kind].t;
+}
+function opSub(o) {
+  const parts = [];
+  if (o.kind === 'own') parts.push('з ЗП ' + o.member);
+  else if (o.kind === 'owntransfer') parts.push(o.member);
+  else if (o.kind !== 'transfer') parts.push(MI[o.method]);
+  if (o.comment) parts.push(o.comment);
+  parts.push(o.author);
+  return parts.join(' · ');
+}
+function itemHtml(o) {
+  const k = KIND[o.kind] || KIND.transfer;
+  const sign = o.kind === 'income' ? '+' : (o.kind === 'expense' || o.kind === 'own' || o.kind === 'salary') ? '−' : '';
+  return `<button class="item" onclick="openOp(${o.id})"><div class="ava" style="background:${k.bg}">${k.i}</div>
+    <div class="mid"><div class="t">${esc(opTitle(o))}</div><div class="s">${esc(opSub(o))}</div></div>
+    <div class="amt ${k.c}">${sign}${fmt(o.amount)}</div></button>`;
+}
+
+// ---------- історія ----------
+const FILTERS = [['all', 'Усі'], ['exp', 'Витрати'], ['inc', 'Прихід'], ['sal', 'ЗП'], ['tr', 'Перекази'], ['pot', 'Накопичення'], ['mine', 'Мої']];
+function histMatch(o) {
+  const f = hist.f;
+  if (f === 'exp' && o.kind !== 'expense' && o.kind !== 'own') return false;
+  if (f === 'inc' && o.kind !== 'income') return false;
+  if (f === 'sal' && o.kind !== 'salary') return false;
+  if (f === 'tr' && o.kind !== 'transfer' && o.kind !== 'owntransfer') return false;
+  if (f === 'pot' && o.kind !== 'save' && o.kind !== 'unsave') return false;
+  if (f === 'mine' && o.authorId !== S.me.id && o.member !== S.me.name) return false;
+  if (hist.q) {
+    const q = hist.q.toLowerCase();
+    if (![opTitle(o), opSub(o), fmt(o.amount, false)].join(' ').toLowerCase().includes(q)) return false;
+  }
+  return true;
+}
+function viewHistory() {
+  const ops = S.ops.map(op).filter(histMatch).reverse();
+  let h = `<input class="search" id="q" placeholder="🔍 Пошук: кафе, Оля, 250…" value="${esc(hist.q)}" oninput="hist.q=this.value;hist.focus=1;render()">
+    <div class="chips" style="margin-bottom:10px">${FILTERS.map(([k, t]) => `<button class="chip ${hist.f === k ? 'on' : ''}" onclick="hist.f='${k}';hist.focus=0;render()">${t}</button>`).join('')}</div>`;
+  if (!ops.length) return h + '<div class="card"><div class="empty">Нічого не знайдено</div></div>';
+  let day = '', out = '';
+  ops.slice(0, 300).forEach(o => {
+    const k = dkey(new Date(o.ts));
+    if (k !== day) { if (day) out += '</div>'; out += `<div class="day">${dayLabel(k)}</div><div class="list">`; day = k; }
+    out += itemHtml(o);
+  });
+  return h + `<div class="card" style="padding-top:4px">${out}</div></div>` + (ops.length > 300 ? '<div class="hintline" style="text-align:center">Показано 300 останніх. Уточніть пошук.</div>' : '');
+}
+
+function openOp(id) {
+  const o = S.ops.map(op).find(x => x.id === id);
+  if (!o) return;
+  haptic();
+  const d = new Date(o.ts), k = KIND[o.kind];
+  const rows = [['Тип', k.t], ['Сума', fmt(o.amount)], ['Дата', dayLabel(dkey(d)) + ', ' + hm(o.ts)]];
+  if (o.cat) rows.push(['Категорія', o.cat]);
+  if (o.member) rows.push(['Учасник', o.member]);
+  if (o.pot) rows.push(['Накопичення', o.pot]);
+  rows.push([o.kind.includes('transfer') ? 'Напрямок' : 'Спосіб', o.kind.includes('transfer') ? ML[o.method] + ' → ' + ML[o.to] : ML[o.method]]);
+  if (o.comment) rows.push(['Коментар', o.comment]);
+  rows.push(['Вніс', o.author], ['Номер', '#' + o.id]);
+  openSheet(`<h2>${k.i} ${esc(opTitle(o))}</h2>${rows.map(([a, b]) => `<div class="kv"><span>${a}</span><b style="text-align:right">${esc(b)}</b></div>`).join('')}
+    <button class="btn danger" onclick="cancelOp(${o.id})">Скасувати запис</button><button class="btn ghost" style="margin-top:8px" onclick="closeSheet()">Закрити</button>`);
+}
+async function cancelOp(id) {
+  if (!(await confirmBox('Скасувати запис #' + id + '? Він залишиться в таблиці закресленим.'))) return;
+  try { const d = await api('cancel', { id }); S = d.state; closeSheet(); render(); haptic('ok'); toast('↩️ Запис скасовано'); }
+  catch (e) { haptic('err'); toast('❌ ' + e.message); }
+}
+
+// ---------- звіти ----------
+const PRESETS = [['month', 'Цей місяць'], ['prev', 'Минулий'], ['week', 'Тиждень'], ['year', 'Рік'], ['all', 'Весь час'], ['custom', 'Свій період…']];
+function range() {
+  const n = new Date(), t = dkey(n);
+  if (rep.p === 'month') return [dkey(new Date(n.getFullYear(), n.getMonth(), 1)), t];
+  if (rep.p === 'prev') return [dkey(new Date(n.getFullYear(), n.getMonth() - 1, 1)), dkey(new Date(n.getFullYear(), n.getMonth(), 0))];
+  if (rep.p === 'week') return [dkey(new Date(n.getFullYear(), n.getMonth(), n.getDate() - ((n.getDay() + 6) % 7))), t];
+  if (rep.p === 'year') return [n.getFullYear() + '-01-01', t];
+  if (rep.p === 'all') return ['0000-00-00', '9999-99-99'];
+  const a = rep.from || dkey(new Date(n.getFullYear(), n.getMonth(), 1)), b = rep.to || t;
+  return a <= b ? [a, b] : [b, a];
+}
+const showDate = k => k.slice(8) + '.' + k.slice(5, 7) + '.' + k.slice(0, 4);
+function viewReports() {
+  const [a, b] = range();
+  const ops = S.ops.map(op).filter(o => { const k = dkey(new Date(o.ts)); return k >= a && k <= b; });
+  const inc = { cash: 0, card: 0 }, exp = { cash: 0, card: 0 }, cats = {}, own = {}, sal = {};
+  let saved = 0, taken = 0, ownTotal = 0;
+  ops.forEach(o => {
+    const m = o.method;
+    if (o.kind === 'income') inc[m] += o.amount;
+    else if (o.kind === 'expense') { exp[m] += o.amount; cats[o.cat || '—'] = (cats[o.cat || '—'] || 0) + o.amount; }
+    else if (o.kind === 'own') { ownTotal += o.amount; own[o.member] = (own[o.member] || 0) + o.amount; if (rep.withOwn) cats[o.cat || '—'] = (cats[o.cat || '—'] || 0) + o.amount; }
+    else if (o.kind === 'salary') sal[o.member] = (sal[o.member] || 0) + o.amount;
+    else if (o.kind === 'save') saved += o.amount; else if (o.kind === 'unsave') taken += o.amount;
+  });
+  const salT = Object.values(sal).reduce((s, x) => s + x, 0);
+  let h = `<div class="chips" style="margin-bottom:10px">${PRESETS.map(([k, t]) => `<button class="chip ${rep.p === k ? 'on' : ''}" onclick="setPreset('${k}')">${t}</button>`).join('')}</div>`;
+  if (rep.p === 'custom') {
+    h += `<div class="dates"><input type="date" value="${a}" onchange="rep.from=this.value;render()" aria-label="з"><input type="date" value="${b}" onchange="rep.to=this.value;render()" aria-label="по"></div>`;
+  }
+  h += `<div class="hintline" style="margin:8px 2px 10px">${rep.p === 'all' ? 'За весь час' : showDate(a) + ' — ' + showDate(b)} · записів: ${ops.length}</div>`;
+  h += `<div class="card"><div class="grid2">
+    <div class="tile"><span>➕ Прихід</span><b class="plus">${fmt(sum(inc))}</b></div><div class="tile"><span>➖ Витрати з каси</span><b class="minus">${fmt(sum(exp))}</b></div>
+    <div class="tile"><span>👤 ЗП видано</span><b class="blue">${fmt(salT)}</b></div><div class="tile"><span>📈 Різниця</span><b>${fmt(sum(inc) - sum(exp) - salT)}</b></div></div>
+    <div class="hintline">Витрати: 💳 ${fmt(exp.card)} · 💵 ${fmt(exp.cash)}${saved || taken ? ` · 🐷 відкладено ${fmt(saved)}${taken ? ', знято ' + fmt(taken) : ''}` : ''}</div></div>`;
+
+  const list = Object.keys(cats).map(c => [c, cats[c]]).sort((x, y) => y[1] - x[1]);
+  const total = list.reduce((s, x) => s + x[1], 0);
+  h += `<div class="card"><h3>Витрати по категоріях ${ownTotal ? `<button onclick="rep.withOwn=!rep.withOwn;render()">${rep.withOwn ? '✓ ' : ''}з ЗП теж</button>` : ''}</h3>`;
+  if (!total) h += '<div class="empty">Витрат за цей період немає</div>';
+  else {
+    h += `<div class="donut">${donut(list, total)}<div class="legend">${list.slice(0, 7).map(([c, v], i) => `<div><i style="background:${COLORS[i % COLORS.length]}"></i><span>${esc(c)}</span><b>${Math.round(v * 100 / total)}%</b></div>`).join('')}${list.length > 7 ? `<div><i style="background:#999"></i><span>Інші (${list.length - 7})</span></div>` : ''}</div></div>`;
+    h += '<div style="margin-top:12px">' + list.map(([c, v], i) => `<div style="margin:10px 0"><div class="kv" style="padding:0"><span style="color:var(--text)">${esc(c)}</span><b>${fmt(v)}</b></div><div class="bar"><i style="width:${Math.max(2, v * 100 / list[0][1])}%;background:${COLORS[i % COLORS.length]}"></i></div></div>`).join('') + '</div>';
+  }
+  h += '</div>';
+  const salKeys = Object.keys(sal).sort((x, y) => sal[y] - sal[x]);
+  if (salKeys.length) h += `<div class="card"><h3>👤 ЗП видано</h3>${salKeys.map(n => `<div class="kv"><span>${esc(n)}</span><b>${fmt(sal[n])}</b></div>`).join('')}</div>`;
+  const ownKeys = Object.keys(own).sort((x, y) => own[y] - own[x]);
+  if (ownKeys.length) h += `<div class="card"><h3>👛 Витрати з власних ЗП</h3>${ownKeys.map(n => `<div class="kv"><span>${esc(n)}</span><b>${fmt(own[n])}</b></div>`).join('')}<div class="hintline">Не з каси — з уже виданої зарплати.</div></div>`;
+  return h;
+}
+function setPreset(k) { rep.p = k; haptic(); render(); }
+function donut(list, total) {
+  const R = 52, C = 2 * Math.PI * R;
+  let off = 0, segs = '';
+  const top = list.slice(0, 7), rest = list.slice(7).reduce((s, x) => s + x[1], 0);
+  top.concat(rest ? [['Інші', rest]] : []).forEach(([c, v], i) => {
+    const len = v / total * C;
+    segs += `<circle r="${R}" cx="64" cy="64" fill="none" stroke="${i < 7 ? COLORS[i % COLORS.length] : '#999'}" stroke-width="20" stroke-dasharray="${Math.max(len - 1.5, .5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 64 64)"/>`;
+    off += len;
+  });
+  return `<svg width="128" height="128" viewBox="0 0 128 128">${segs}<text x="64" y="60" text-anchor="middle" font-size="11" fill="var(--hint)">усього</text><text x="64" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">${fmt(total, false)}</text></svg>`;
+}
+
+// ---------- ЗП ----------
+function viewPeople() {
+  const ms = S.members.slice().sort((a, b) => (b.rate - a.rate) || a.name.localeCompare(b.name));
+  if (!ms.length) return '<div class="card"><div class="empty">Учасників ще немає</div></div>';
+  return `<div class="hintline" style="margin:0 2px 10px">${MONTHS1[new Date().getMonth()]}: скільки видано і скільки в кого зараз на руках</div>` + ms.map(m => {
+    const w = m.wallet, pct = m.rate ? Math.min(100, m.paidMonth * 100 / m.rate) : 0;
+    return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <b style="font-size:17px">${esc(m.name)}${m.id === S.me.id ? ' <small style="color:var(--hint);font-weight:500">(ви)</small>' : ''}</b>
+      <button class="chip" onclick="openAdd('salary',{member:${m.row}})">＋ Видати</button></div>
+      ${m.rate ? `<div class="kv" style="margin-top:6px"><span>Видано за місяць</span><b>${fmt(m.paidMonth)} з ${fmt(m.rate)}</b></div><div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="kv"><span>Ще видати</span><b class="${m.restMonth ? 'blue' : ''}">${m.restMonth ? fmt(m.restMonth) : '✅ видано'}</b></div>`
+        : `<div class="kv" style="margin-top:6px"><span>Видано за місяць</span><b>${fmt(m.paidMonth)}</b></div>`}
+      ${w.paid || w.spent ? `<div class="kv"><span>👛 На руках</span><b class="${w.rest < 0 ? 'neg' : ''}">${fmt(w.rest)}</b></div><div class="hintline" style="margin-top:0;text-align:right">💳 ${fmt(w.card)} · 💵 ${fmt(w.cash)}</div>` : ''}
+    </div>`;
+  }).join('') + '<div class="hintline" style="text-align:center;margin-bottom:14px">Оклад змінюється в боті: ⚙️ Налаштування → Оклад учаснику</div>';
+}
+
+// ---------- форма ----------
+const TYPES = [['expense', '➖ Витрата'], ['income', '➕ Прихід'], ['salary', '👤 ЗП'], ['transfer', '🔁 Переказ'], ['pot', '🐷 Накопичення']];
+function openAdd(type, preset) {
+  F = Object.assign({ type: type || 'expense', src: 'fund', method: 'card', cat: '', member: null, potMode: 'save', pot: '', dir: 'cash', amount: '', comment: '', newCat: false, newPot: false }, F && F.keep ? F : {}, preset || {});
+  F.type = type || F.type;
+  haptic(); renderForm(); openSheet(null);
+  setTimeout(() => { const a = $('#amt'); if (a && !F.amount) a.focus(); }, 280);
+}
+function seg(name, opts) {
+  return `<div class="seg">${opts.map(([v, t, sub]) => `<button type="button" class="${F[name] === v ? 'on' : ''}" onclick="setF('${name}','${v}')">${t}${sub ? `<small>${sub}</small>` : ''}</button>`).join('')}</div>`;
+}
+function setF(k, v) { F[k] = v; haptic(); renderForm(); }
+function renderForm() {
+  const f = S.fund, w = meM().wallet, t = F.type;
+  let h = `<h2>Новий запис</h2><div class="chips">${TYPES.map(([k, tt]) => `<button class="chip ${t === k ? 'on' : ''}" onclick="setF('type','${k}')">${tt}</button>`).join('')}</div>`;
+  h += `<div class="field"><label>Сума</label><div class="amount"><input id="amt" inputmode="decimal" placeholder="0" value="${esc(F.amount)}" oninput="F.amount=this.value;chk()" autocomplete="off"><span>${esc(S.currency)}</span></div>`;
+  if (t === 'salary' && F.member) {
+    const m = S.members.find(x => x.row === F.member);
+    if (m && m.restMonth) h += `<div class="chips" style="margin-top:8px"><button class="chip" onclick="F.amount='${(m.restMonth / 100).toFixed(2).replace(/\.00$/, '')}';renderForm()">Весь залишок: ${fmt(m.restMonth)}</button></div>`;
+  }
+  h += '</div>';
+  if (t === 'expense') {
+    h += `<div class="field"><label>Звідки гроші</label>${seg('src', [['fund', '🏦 Каса', fmt(sum(f))], ['own', '👛 Моя ЗП', fmt(w.rest)]])}</div>`;
+    h += `<div class="field"><label>Чим платили</label>${seg('method', [['card', '💳 Картка'], ['cash', '💵 Готівка']])}</div>`;
+    h += `<div class="field"><label>Категорія</label><div class="chips wrapc">${S.cats.map(c => `<button class="chip ${F.cat === c ? 'on' : ''}" onclick="F.newCat=false;setF('cat',${esc(JSON.stringify(c))})">${esc(c)}</button>`).join('')}<button class="chip ${F.newCat ? 'on' : ''}" onclick="F.newCat=!F.newCat;renderForm()">＋ Нова</button></div>
+      ${F.newCat ? `<div style="display:flex;gap:8px;margin-top:8px"><input class="text" id="nc" placeholder="Назва категорії" maxlength="40"><button class="chip on" onclick="addCat()">Додати</button></div>` : ''}</div>`;
+  } else if (t === 'income') {
+    h += `<div class="field"><label>Куди надійшли</label>${seg('method', [['card', '💳 Картка'], ['cash', '💵 Готівка']])}</div>`;
+  } else if (t === 'salary') {
+    h += `<div class="field"><label>Кому</label><div class="chips wrapc">${S.members.map(m => `<button class="chip ${F.member === m.row ? 'on' : ''}" onclick="setF('member',${m.row})">${esc(m.name)}${m.rate ? ` <small>· ще ${fmt(m.restMonth, false)}</small>` : ''}</button>`).join('')}</div></div>`;
+    h += `<div class="field"><label>Як видали</label>${seg('method', [['card', '💳 Картка', fmt(f.card, false)], ['cash', '💵 Готівка', fmt(f.cash, false)]])}</div>`;
+  } else if (t === 'transfer') {
+    h += `<div class="field"><label>Чиї гроші</label>${seg('src', [['fund', '🏦 Каса'], ['own', '👛 Моя ЗП']])}</div>`;
+    const b = F.src === 'own' ? w : f;
+    h += `<div class="field"><label>Що зробили</label>${seg('dir', [['cash', '💵 → 💳', 'поклав на картку'], ['card', '💳 → 💵', 'зняв готівку']])}<div class="hintline">Зараз: 💳 ${fmt(b.card)} · 💵 ${fmt(b.cash)}</div></div>`;
+  } else if (t === 'pot') {
+    const pots = Object.keys(S.pots).filter(n => F.potMode === 'save' || sum(S.pots[n]) > 0).sort();
+    h += `<div class="field">${seg('potMode', [['save', '🐷 Відкласти'], ['unsave', '↩️ Забрати']])}</div>`;
+    h += `<div class="field"><label>Накопичення</label><div class="chips wrapc">${pots.map(n => `<button class="chip ${F.pot === n && !F.newPot ? 'on' : ''}" onclick="F.newPot=false;setF('pot',${esc(JSON.stringify(n))})">${esc(n)} <small>· ${fmt(sum(S.pots[n]), false)}</small></button>`).join('')}${F.potMode === 'save' ? `<button class="chip ${F.newPot ? 'on' : ''}" onclick="F.newPot=true;F.pot='';renderForm()">＋ Нове</button>` : ''}</div>
+      ${F.newPot ? `<input class="text" style="margin-top:8px" placeholder="Напр. Відпустка" maxlength="40" value="${esc(F.pot)}" oninput="F.pot=this.value;chk()">` : ''}
+      ${!pots.length && F.potMode === 'unsave' ? '<div class="hintline">Накопичень з грошима поки немає.</div>' : ''}</div>`;
+    h += `<div class="field"><label>${F.potMode === 'save' ? 'Звідки' : 'Куди'}</label>${seg('method', [['card', '💳 Картка'], ['cash', '💵 Готівка']])}</div>`;
+  }
+  if (t !== 'pot') h += `<div class="field"><label>Коментар</label><input class="text" placeholder="необовʼязково" maxlength="200" value="${esc(F.comment)}" oninput="F.comment=this.value"></div>`;
+  h += `<button class="btn" id="save" onclick="submitForm()">Зберегти</button>`;
+  $('#sheetBody').innerHTML = h;
+  chk();
+}
+function formError() {
+  if (!parseAmount(F.amount)) return 'Вкажіть суму';
+  if (F.type === 'salary' && !F.member) return 'Оберіть, кому';
+  if (F.type === 'pot' && !String(F.pot).trim()) return 'Оберіть накопичення';
+  return '';
+}
+function chk() { const b = $('#save'); if (b) { const e = formError(); b.disabled = !!e || busy; b.textContent = busy ? 'Зберігаю…' : (e || 'Зберегти'); } }
+async function addCat() {
+  const name = ($('#nc').value || '').trim();
+  if (!name) return;
+  try { const d = await api('addcat', { name }); S = d.state; F.cat = d.category; F.newCat = false; renderForm(); haptic('ok'); }
+  catch (e) { haptic('err'); toast('❌ ' + e.message); }
+}
+async function submitForm() {
+  if (formError() || busy) return;
+  const t = F.type, body = { amount: parseAmount(F.amount), method: F.method, comment: F.comment };
+  if (t === 'expense') Object.assign(body, { kind: F.src === 'own' ? 'own' : 'expense', category: F.cat || 'Інше' });
+  else if (t === 'income') body.kind = 'income';
+  else if (t === 'salary') Object.assign(body, { kind: 'salary', member: F.member });
+  else if (t === 'transfer') Object.assign(body, { kind: F.src === 'own' ? 'owntransfer' : 'transfer', method: F.dir });
+  else if (t === 'pot') Object.assign(body, { kind: F.potMode, pot: F.pot.trim() });
+  busy = true; chk();
+  try {
+    const d = await api('add', body);
+    S = d.state; busy = false; F = null;
+    closeSheet(); render(); haptic('ok');
+    toast('✅ ' + (d.msg || 'Записано').split('\n')[0].replace(/^✅\s*/, '').replace(/^#\d+\s*/, ''));
+  } catch (e) { busy = false; chk(); haptic('err'); toast('❌ ' + e.message); }
+}
+
+// ---------- аркуш і навігація ----------
+function openSheet(html) {
+  if (html !== null) $('#sheetBody').innerHTML = html;
+  $('#sheet').classList.add('on'); $('#shade').classList.add('on');
+  $('#sheet').scrollTop = 0;
+  if (tg && tg.BackButton) tg.BackButton.show();
+}
+function closeSheet() {
+  $('#sheet').classList.remove('on'); $('#shade').classList.remove('on');
+  if (document.activeElement) document.activeElement.blur();
+  if (tg && tg.BackButton) tg.BackButton.hide();
+}
+function go(t) { tab = t; hist.focus = 0; haptic(); render(); window.scrollTo(0, 0); }
+function openSheetUrl() { if (tg && tg.openLink && tg.initData) tg.openLink(S.sheetUrl); else window.open(S.sheetUrl, '_blank'); }
+document.querySelectorAll('nav [data-tab]').forEach(b => b.onclick = () => S && go(b.dataset.tab));
+$('#fab').onclick = () => S && openAdd(tab === 'people' ? 'salary' : 'expense');
+$('#shade').onclick = closeSheet;
+if (tg) {
+  tg.ready(); tg.expand();
+  try { tg.setHeaderColor('secondary_bg_color'); tg.setBackgroundColor('secondary_bg_color'); } catch (e) {}
+  if (tg.BackButton) tg.BackButton.onClick(closeSheet);
+  if (tg.onEvent) tg.onEvent('activated', () => load(true));
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S) load(true); });
+
+// ---------- демо (без Telegram) ----------
+let D = null;
+function demoInit() {
+  const members = [{ row: 2, id: 1, name: 'Андрій', rate: 3000000 }, { row: 3, id: 2, name: 'Марія', rate: 2500000 }, { row: 4, id: 3, name: 'Іван', rate: 0 }];
+  const cats = ['Продукти', 'Кафе', 'Транспорт', 'Житло', 'Комуналка', "Здоров'я", 'Одяг', 'Розваги', "Зв'язок", 'Подарунки', 'Інше'];
+  const ops = []; let id = 0, seed = 7;
+  const rnd = n => { seed = (seed * 9301 + 49297) % 233280; return Math.floor(seed / 233280 * n); };
+  const add = (days, kind, amount, method, extra) => ops.push([++id, Date.now() - days * 864e5 - rnd(36e6), kind, amount, method, extra.to || '', extra.cat || '', extra.member || '', extra.pot || '', extra.comment || '', extra.author || 'Андрій', extra.authorId || 1]);
+  for (let d = 70; d >= 0; d--) {
+    if (d % 30 === 5) { add(d, 'income', 9000000, 'card', { comment: 'виручка' }); add(d, 'income', 1500000, 'cash', {}); }
+    if (d % 30 === 4) { add(d, 'salary', 2000000, 'card', { member: 'Марія', author: 'Андрій' }); add(d, 'salary', 2500000, 'card', { member: 'Андрій' }); }
+    if (d % 3 === 0) add(d, 'expense', (rnd(90) + 10) * 1000, rnd(2) ? 'card' : 'cash', { cat: cats[rnd(9)], author: rnd(2) ? 'Марія' : 'Андрій', authorId: rnd(2) + 1 });
+    if (d % 9 === 2) add(d, 'own', (rnd(30) + 5) * 1000, 'card', { cat: 'Кафе', member: 'Марія', author: 'Марія', authorId: 2, comment: 'обід' });
+    if (d === 20) add(d, 'save', 500000, 'card', { pot: 'Відпустка' });
+    if (d === 10) add(d, 'transfer', 300000, 'cash', { to: 'card' });
+  }
+  D = { members, cats, ops };
+}
+function demoState() {
+  const fund = { cash: 0, card: 0 }, pots = {}, mk = dkey(new Date()).slice(0, 7);
+  const pot = n => pots[n] || (pots[n] = { cash: 0, card: 0 });
+  const ms = D.members.map(m => Object.assign({}, m, { paidMonth: 0, wallet: { paid: 0, spent: 0, rest: 0, cash: 0, card: 0 } }));
+  const mb = n => ms.find(m => m.name === n);
+  D.ops.forEach(a => {
+    const o = op(a), m = o.method;
+    if (o.kind === 'income') fund[m] += o.amount;
+    else if (o.kind === 'expense') fund[m] -= o.amount;
+    else if (o.kind === 'salary') { fund[m] -= o.amount; const x = mb(o.member); if (x) { x.wallet.paid += o.amount; x.wallet[m] += o.amount; if (dkey(new Date(o.ts)).slice(0, 7) === mk) x.paidMonth += o.amount; } }
+    else if (o.kind === 'own') { const x = mb(o.member); if (x) { x.wallet.spent += o.amount; x.wallet[m] -= o.amount; } }
+    else if (o.kind === 'owntransfer') { const x = mb(o.member); if (x) { x.wallet[m] -= o.amount; x.wallet[o.to] += o.amount; } }
+    else if (o.kind === 'save') { fund[m] -= o.amount; pot(o.pot)[m] += o.amount; }
+    else if (o.kind === 'unsave') { fund[m] += o.amount; pot(o.pot)[m] -= o.amount; }
+    else if (o.kind === 'transfer') { fund[m] -= o.amount; fund[o.to] += o.amount; }
+  });
+  ms.forEach(x => { x.wallet.rest = x.wallet.paid - x.wallet.spent; x.restMonth = Math.max(x.rate - x.paidMonth, 0); });
+  return { me: { id: 1, name: 'Андрій' }, currency: 'грн', bot: 'demo_bot', sheetUrl: 'https://docs.google.com/spreadsheets', cats: D.cats.slice(), fund, pots, members: ms, ops: D.ops.slice() };
+}
+async function demoApi(action, b) {
+  if (!D) demoInit();
+  await new Promise(r => setTimeout(r, 250));
+  let res = {};
+  if (action === 'add') {
+    const id = Math.max(0, ...D.ops.map(o => o[0])) + 1, m = D.members.find(x => x.row === b.member);
+    const own = b.kind === 'own' || b.kind === 'owntransfer';
+    D.ops.push([id, Date.now(), b.kind, b.amount, b.method, b.kind.includes('transfer') ? (b.method === 'cash' ? 'card' : 'cash') : '', b.category || '', own ? 'Андрій' : (m ? m.name : ''), b.pot || '', b.comment || '', 'Андрій', 1]);
+    res = { id, msg: '#' + id + ' ' + KIND[b.kind].t + ' ' + fmt(b.amount) };
+  } else if (action === 'cancel') { D.ops = D.ops.filter(o => o[0] !== b.id); res = { msg: 'ok' }; }
+  else if (action === 'addcat') { const n = b.name.charAt(0).toUpperCase() + b.name.slice(1); if (!D.cats.includes(n)) D.cats.push(n); res = { category: n }; }
+  res.state = demoState();
+  return res;
+}
+
+if (!DEMO && !API) showError('AUTH'); else load();
+</script>
+</body>
+</html>

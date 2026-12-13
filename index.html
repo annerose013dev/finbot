@@ -160,7 +160,8 @@ const tg = window.Telegram && window.Telegram.WebApp;
 const params = new URLSearchParams(location.search);
 const API_ID = params.get('api');
 const DEMO = params.has('demo') || (!API_ID && !(tg && tg.initData));
-const API = API_ID ? 'https://script.google.com/macros/s/' + API_ID + '/exec' : null;
+// ?api=1 — щоб скрипт відрізнив запит застосунку від повідомлень Telegram
+const API = API_ID ? 'https://script.google.com/macros/s/' + API_ID + '/exec?api=1' : null;
 
 let S = null;            // стан із сервера
 let tab = 'home';

@@ -138,6 +138,69 @@ nav .fab { flex: none; width: 58px; height: 58px; border-radius: 50%; background
 .skel { height: 120px; border-radius: var(--radius); background: linear-gradient(90deg, var(--card), var(--soft), var(--card)); background-size: 200% 100%; animation: sk 1.2s infinite; margin-bottom: 12px; }
 @keyframes sk { to { background-position: -200% 0; } }
 .demo { background: #ffe9a8; color: #5c4400; font-size: 12.5px; text-align: center; padding: 5px; border-radius: 10px; margin-bottom: 10px; }
+/* ===== картки-сторінки ===== */
+.cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin: 0 -14px; padding: 0 0 4px; scrollbar-width: none; }
+.cards::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; padding: 0 14px; scroll-snap-align: center; scroll-snap-stop: always; display: flex; flex-direction: column; gap: 10px; }
+.wcard { aspect-ratio: 1.85; display: flex; flex-direction: column; border-radius: var(--r, 24px); padding: 13px 15px; color: #fff; position: relative; overflow: hidden; background-size: cover !important; background-position: center !important; }
+.wcard::after { content: ""; position: absolute; right: -40px; top: -50px; width: 170px; height: 170px; border-radius: 50%; background: rgba(255,255,255,.09); pointer-events: none; }
+.wcard > * { position: relative; z-index: 1; flex-shrink: 0; }
+.who { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; }
+.who .ic { width: 24px; height: 24px; border-radius: 8px; background: rgba(255,255,255,.2); display: grid; place-items: center; font-size: 13px; flex: none; }
+.wlbl { font-size: 12px; opacity: .8; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wbig { font-size: calc(28px * var(--k, 1)); font-weight: 700; letter-spacing: -.6px; line-height: 1.15; margin-bottom: auto; white-space: nowrap; }
+.scard .wbig { font-size: calc(26px * var(--k, 1)); }
+.rows { display: flex; gap: 8px; margin-top: 6px; }
+.rows div { flex: 1; min-width: 0; background: rgba(255,255,255,.14); border-radius: 11px; padding: 5px 10px; font-size: 11.5px; font-weight: 500; }
+.rows b { display: block; font-size: 14px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbar { margin-top: 8px; height: 4px; border-radius: 3px; background: rgba(255,255,255,.22); overflow: hidden; }
+.sbar i { display: block; height: 100%; background: rgba(255,255,255,.85); border-radius: 3px; }
+.cbar { display: flex; gap: 3px; margin-top: 6px; }
+.cbar i { font-style: normal; min-width: 70px; border-radius: 8px; padding: 3px 8px; font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+.dots { display: flex; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+.dots i { width: 7px; height: 7px; border-radius: 4px; background: var(--line); transition: .2s; }
+.dots i.on { width: 20px; background: var(--hint); }
+.acts { display: flex; gap: 8px; margin-bottom: 14px; }
+.act { flex: 1; background: var(--card); border-radius: 16px; padding: 10px 4px; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.25; }
+.act span { display: block; font-size: 20px; margin-bottom: 3px; }
+.act.hl { background: color-mix(in srgb, var(--accent) 16%, var(--card)); color: var(--accent); }
+.sec { display: flex; justify-content: space-between; align-items: baseline; padding: 2px 4px 8px; }
+.sec h3 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: var(--hint); }
+.sec span, .sec button { color: var(--hint); font-size: 13px; }
+.sec button { color: var(--link); font-weight: 500; font-size: 14px; }
+.ctiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.ctile { border-radius: calc(var(--r, 24px) * .8); padding: 12px 13px; min-height: 92px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+.ctile .nm { font-weight: 700; font-size: 14.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ctile .pc { font-size: 23px; font-weight: 800; letter-spacing: -.5px; }
+.ctile .sm { font-size: 13px; font-weight: 600; opacity: .85; }
+.ctile .fill { position: absolute; left: 0; bottom: 0; height: 5px; background: currentColor; opacity: .35; border-radius: 0 3px 3px 0; }
+.ctile.wide { grid-column: span 2; min-height: 60px; flex-direction: row; align-items: center; }
+
+/* ===== графіки ===== */
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart svg text { fill: var(--hint); font-size: 11px; font-family: inherit; }
+.lg2 { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--hint); margin-top: 8px; }
+.lg2 i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; }
+.hb { margin: 10px 0; } .hb .r { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; margin-bottom: 4px; }
+
+/* ===== вигляд ===== */
+.lk { background: var(--soft); border-radius: 18px; padding: 12px 12px 4px; margin-bottom: 12px; }
+.lk h5 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: var(--hint); }
+.lk .chips { margin-bottom: 10px; } .lk .chip { background: var(--card); }
+.lk .lab { margin: 0 0 7px; font-size: 13px; font-weight: 600; color: var(--hint); }
+.sw { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.sw button { width: 28px; height: 28px; border-radius: 50%; border: 3px solid transparent; }
+.sw button.on { border-color: var(--text); }
+.prev { border-radius: 16px; padding: 12px 14px; margin: 0 0 12px; background-size: cover !important; background-position: center !important; display: flex; justify-content: space-between; align-items: baseline; }
+.prev span { font-size: 13px; opacity: .85; } .prev b { font-size: 22px; }
+.pick { width: 28px; height: 28px; border-radius: 50%; position: relative; overflow: hidden; cursor: pointer; border: 3px solid var(--card);
+  background: conic-gradient(#f44, #fd4, #4d6, #4cf, #46f, #c4f, #f44); box-shadow: 0 0 0 1px var(--line); }
+.pick::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.7); }
+.pick input, .ph input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.ph { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; background: var(--card); cursor: pointer; position: relative; overflow: hidden; border: 3px solid transparent; }
+.ph.on { border-color: var(--text); background-size: cover; background-position: center; }
+.phx { width: 28px; height: 28px; border-radius: 50%; background: var(--card); font-size: 13px; color: var(--hint); }
+.rng { width: 100%; margin: 0 0 12px; accent-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -166,7 +229,7 @@ const API = API_ID ? 'https://script.google.com/macros/s/' + API_ID + '/exec?api
 let S = null;            // стан із сервера
 let tab = 'home';
 let hist = { q: '', f: 'all' };
-let rep = { p: 'month', from: '', to: '', withOwn: false };
+let rep = { p: 'month', from: '', to: '', withOwn: false, view: 'charts' };
 let F = null;            // форма додавання
 let busy = false;
 
@@ -175,6 +238,7 @@ const KIND = {
   income: { t: 'Прихід', i: '➕', c: 'plus', bg: '#e2f6ec' }, salary: { t: 'ЗП', i: '👤', c: 'blue', bg: '#e4eefc' },
   transfer: { t: 'Переказ', i: '🔁', c: '', bg: '#ececf2' }, owntransfer: { t: 'Переказ ЗП', i: '🔁', c: '', bg: '#ececf2' },
   save: { t: 'Відкладено', i: '🐷', c: '', bg: '#fbe7f1' }, unsave: { t: 'Знято з накопичень', i: '🐷', c: '', bg: '#fbe7f1' },
+  contrib: { t: 'Вклад у спільну', i: '🤝', c: 'blue', bg: '#e4eefc' },
 };
 const ML = { cash: '💵 Готівка', card: '💳 Картка' };
 const MI = { cash: '💵', card: '💳' };
@@ -215,7 +279,101 @@ function confirmBox(text) {
   return new Promise(res => { if (tg && tg.showConfirm && tg.initData) tg.showConfirm(text, res); else res(window.confirm(text)); });
 }
 const op = a => ({ id: a[0], ts: a[1], kind: a[2], amount: a[3], method: a[4], to: a[5] || (a[4] === 'cash' ? 'card' : 'cash'), cat: a[6], member: a[7], pot: a[8], comment: a[9], author: a[10], authorId: a[11] });
-const meM = () => S.members.find(m => m.id === S.me.id) || { wallet: { rest: 0, cash: 0, card: 0, paid: 0, spent: 0 } };
+const meM = () => S.members.find(m => m.id === S.me.id) || { name: S.me.name, row: 0, wallet: { rest: 0, cash: 0, card: 0, paid: 0, spent: 0, given: 0 } };
+
+// ---------- вигляд: кольори, фото, шрифт, розмір, кути (зберігається на телефоні) ----------
+const PALETTE = ['#1fa971', '#3b7ddd', '#a55ad6', '#e0703a', '#d9a520', '#16a3a8', '#d1527e', '#5b6577', '#2f3a8f', '#9a6b4b'];
+const SPENT_PALETTE = ['#c0646c', '#b9776a', '#9a6b8c', '#7d7f8f', '#c98a4b', '#5b6577'];
+const TEXT_PALETTE = ['#ffffff', '#15171c', '#fff3c4', '#d7f7e6', '#dce8ff', '#ffdbe6', '#ffd08a'];
+const ACCENTS = ['#2e7d5b', '#3b7ddd', '#a55ad6', '#e0703a', '#d1527e', '#16a3a8', '#15171c'];
+const LOOK_DEFAULT = { color: { me: '#1fa971', shared: '#3b7ddd', partner: '#a55ad6', spent: '#c0646c' },
+  text: { me: '#ffffff', shared: '#ffffff', partner: '#ffffff', spent: '#ffffff' }, dim: { me: 40, shared: 40, partner: 40, spent: 40 },
+  font: 'system', size: 1, accent: '', radius: 24 };
+const FONTS = {
+  system: ['Звичайний', '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'],
+  rounded: ['Округлий', '"Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif', 'Nunito:wght@500;600;700;800'],
+  modern: ['Сучасний', '"Montserrat", "Helvetica Neue", Arial, sans-serif', 'Montserrat:wght@500;600;700;800'],
+  soft: ['М\'який', '"Comfortaa", ui-rounded, system-ui, sans-serif', 'Comfortaa:wght@500;600;700'],
+  classic: ['Класичний', '"Playfair Display", Georgia, "Times New Roman", serif', 'Playfair+Display:wght@500;600;700;800'],
+  mono: ['Друкарський', '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace', 'JetBrains+Mono:wght@500;600;700;800'],
+};
+const LOOK_TABS = [['me', '👛 Моя'], ['shared', '🏠 Спільна'], ['partner', '💞 Твоя'], ['spent', '🧾 Витрачено']];
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+let LOOK = JSON.parse(JSON.stringify(LOOK_DEFAULT));
+(() => { const L = store.get('look', {}); ['color', 'text', 'dim'].forEach(k => Object.assign(LOOK[k], L[k] || {})); ['font', 'size', 'accent', 'radius'].forEach(k => { if (L[k] !== undefined) LOOK[k] = L[k]; }); })();
+let PHOTOS = store.get('cardPhotos', {});
+let lookTab = 'me';
+const grad = c => `linear-gradient(140deg, ${c}, color-mix(in srgb, ${c} 72%, #000))`;
+const cardBg = k => PHOTOS[k] ? `linear-gradient(180deg, rgba(0,0,0,${LOOK.dim[k] / 100 * .6}), rgba(0,0,0,${LOOK.dim[k] / 100})), url(${PHOTOS[k]})` : grad(LOOK.color[k]);
+const cardStyle = k => `background:${cardBg(k)};color:${LOOK.text[k]}`;
+const fontLinks = {};
+function loadFont(k) {
+  const g = (FONTS[k] || [])[2]; if (!g || fontLinks[k]) return;
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + g + '&display=swap';
+  document.head.appendChild(l); fontLinks[k] = 1;
+}
+function applyLook() {
+  const r = document.documentElement.style;
+  if (!FONTS[LOOK.font]) LOOK.font = 'system';
+  loadFont(LOOK.font);
+  document.body.style.fontFamily = FONTS[LOOK.font][1];
+  r.setProperty('--k', LOOK.size); r.setProperty('--r', LOOK.radius + 'px'); r.setProperty('--radius', Math.round(LOOK.radius * .75) + 'px');
+  if (LOOK.accent) { r.setProperty('--accent', LOOK.accent); r.setProperty('--accent-text', '#ffffff'); } else { r.removeProperty('--accent'); r.removeProperty('--accent-text'); }
+}
+function saveLook(reopen) {
+  store.set('look', LOOK); applyLook();
+  if (S) render();
+  if (reopen) renderLook();
+}
+const picker = (val, on) => `<label class="pick" title="Свій колір" style="--c:${val}"><input type="color" value="${val}" onchange="${on}"></label>`;
+function photoBtns(k) {
+  return `<label class="ph ${PHOTOS[k] ? 'on' : ''}" style="${PHOTOS[k] ? `background-image:url(${PHOTOS[k]})` : ''}" title="Фото">${PHOTOS[k] ? '' : '📷'}<input type="file" accept="image/*" onchange="setPhoto('${k}', this.files[0])"></label>`
+    + (PHOTOS[k] ? `<button class="phx" onclick="setPhoto('${k}', null)" title="Прибрати фото">✕</button>` : '');
+}
+function setPhoto(k, f) {
+  if (!f) { delete PHOTOS[k]; store.set('cardPhotos', PHOTOS); return saveLook(true); }
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const sc = Math.min(1, 720 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+    cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(url);
+    PHOTOS[k] = cv.toDataURL('image/jpeg', .72);
+    if (!store.set('cardPhotos', PHOTOS)) toast('Фото не вмістилось у пам\'ять — воно лишиться до перезапуску');
+    saveLook(true); haptic('ok');
+  };
+  img.onerror = () => toast('Не вдалося відкрити фото');
+  img.src = url;
+}
+function setCardColor(k, c) { LOOK.color[k] = c; if (PHOTOS[k]) { delete PHOTOS[k]; store.set('cardPhotos', PHOTOS); } saveLook(true); }
+function resetLook() { LOOK = JSON.parse(JSON.stringify(LOOK_DEFAULT)); PHOTOS = {}; store.set('cardPhotos', PHOTOS); saveLook(true); }
+function openLook() { haptic(); renderLook(); openSheet(null); }
+function renderLook() {
+  const sh = $('#sheet'), top = sh.scrollTop, k = lookTab, pal = k === 'spent' ? SPENT_PALETTE : PALETTE;
+  const chip = (on, label, act, style) => `<button class="chip ${on ? 'on' : ''}" ${style ? `style="${style}"` : ''} onclick="${act}">${label}</button>`;
+  $('#sheetBody').innerHTML = `<h2>🎨 Вигляд</h2><div class="hintline" style="margin:-6px 0 12px">Зберігається на цьому телефоні — кожен налаштовує під себе</div>
+    <div class="lk"><h5>Картка</h5>
+      <div class="chips wrapc">${LOOK_TABS.map(([t, n]) => chip(k === t, n, `lookTab='${t}';renderLook()`)).join('')}</div>
+      <div class="prev" style="${cardStyle(k)}"><span>Залишок</span><b>23 400 ${esc((S && S.currency) || 'грн')}</b></div>
+      <div class="lab">Фон</div>
+      <div class="sw">${photoBtns(k)}${pal.map(c => `<button class="${!PHOTOS[k] && LOOK.color[k] === c ? 'on' : ''}" style="background:${grad(c)}" onclick="setCardColor('${k}','${c}')"></button>`).join('')}${picker(LOOK.color[k], `setCardColor('${k}',this.value)`)}</div>
+      ${PHOTOS[k] ? `<div class="lab">Затемнення фото · <span id="dimv">${LOOK.dim[k]}%</span></div><input class="rng" type="range" min="0" max="85" value="${LOOK.dim[k]}" oninput="LOOK.dim['${k}']=+this.value;$('#dimv').textContent=this.value+'%';$('.prev').style.background=cardBg('${k}')" onchange="saveLook()">` : ''}
+      <div class="lab">Колір тексту</div>
+      <div class="sw">${TEXT_PALETTE.map(c => `<button class="${LOOK.text[k] === c ? 'on' : ''}" style="background:${c};box-shadow:inset 0 0 0 1px var(--line)" onclick="LOOK.text['${k}']='${c}';saveLook(1)"></button>`).join('')}${picker(LOOK.text[k], `LOOK.text['${k}']=this.value;saveLook(1)`)}</div>
+    </div>
+    <div class="lk"><h5>Застосунок</h5>
+      <div class="lab">Шрифт</div>
+      <div class="chips wrapc">${Object.keys(FONTS).map(f => { loadFont(f); return chip(LOOK.font === f, FONTS[f][0], `LOOK.font='${f}';saveLook(1)`, `font-family:${FONTS[f][1].replace(/"/g, '&quot;')}`); }).join('')}</div>
+      <div class="lab">Розмір сум</div>
+      <div class="chips wrapc">${[[.85, 'Менший'], [1, 'Звичайний'], [1.15, 'Більший']].map(([v, n]) => chip(LOOK.size === v, n, `LOOK.size=${v};saveLook(1)`)).join('')}</div>
+      <div class="lab">Колір кнопок</div>
+      <div class="sw">${ACCENTS.map(c => `<button class="${LOOK.accent === c ? 'on' : ''}" style="background:${c}" onclick="LOOK.accent='${c}';saveLook(1)"></button>`).join('')}${picker(LOOK.accent || '#2e7d5b', `LOOK.accent=this.value;saveLook(1)`)}</div>
+      <div class="lab">Кути</div>
+      <div class="chips wrapc">${[[10, '▢ Гострі'], [24, '▢ Звичайні'], [34, '◯ Круглі']].map(([v, n]) => chip(LOOK.radius === v, n, `LOOK.radius=${v};saveLook(1)`)).join('')}</div>
+    </div>
+    <button class="btn ghost" style="margin-top:0" onclick="resetLook()">↺ Скинути все як було</button>`;
+  sh.scrollTop = top;
+}
 
 // ---------- сервер ----------
 async function api(action, body = {}) {
@@ -243,34 +401,113 @@ function showError(e) {
 function render() {
   document.querySelectorAll('nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   const top = `<div class="top"><h1><span class="sub">Привіт, ${esc(S.me.name.split(' ')[0])} 👋</span>${{ home: 'Фінанси', history: 'Історія', reports: 'Звіти', people: 'Зарплати' }[tab]}</h1>
-    <button class="iconbtn" id="refresh" onclick="load()" aria-label="Оновити">↻</button></div>` + (DEMO ? '<div class="demo">Демо-режим: вигадані дані, нічого не зберігається</div>' : '');
+    <button class="iconbtn" onclick="openLook()" aria-label="Вигляд">🎨</button><button class="iconbtn" id="refresh" onclick="load()" aria-label="Оновити">↻</button></div>` + (DEMO ? '<div class="demo">Демо-режим: вигадані дані, нічого не зберігається</div>' : '');
   $('#app').innerHTML = top + ({ home: viewHome, history: viewHistory, reports: viewReports, people: viewPeople }[tab])();
+  if (tab === 'home') setupCards();
   if (tab === 'history') { const s = $('#q'); if (s && hist.focus) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }
 }
 
+// ---------- головна: картки, що гортаються ----------
+let cur = 0;
+const mkey = ts => dkey(new Date(ts)).slice(0, 7);
+const monthName = () => MONTHS1[new Date().getMonth()].toLowerCase();
+const CAT_IC = { 'Продукти': '🛒', 'Кафе': '☕', 'Транспорт': '🚕', 'Житло': '🏠', 'Хата': '🏠', 'Комуналка': '💡', "Здоров'я": '💊', 'Одяг': '👕',
+  'Розваги': '🎬', "Зв'язок": '📱', 'Подарунки': '🎁', 'Подарунок': '🎁', 'Інше': '📦', 'Авто': '🚗', 'Діти': '🧸', 'Краса': '💄', 'Спорт': '🏋️', 'Тварини': '🐾', 'Освіта': '📚' };
+const catIc = c => CAT_IC[c] || '🏷️';
+function catColor(c) {
+  let i = S.cats.indexOf(c);
+  if (i < 0) { i = 0; for (const ch of String(c)) i = (i * 31 + ch.charCodeAt(0)) >>> 0; }
+  return COLORS[i % COLORS.length];
+}
+function cardsList() {
+  const list = [{ k: 'me', look: 'me', ic: '👛', t: 'Моя', short: 'Моя', sub: 'ЗП на руках', m: meM() },
+    { k: 'shared', look: 'shared', ic: '🏠', t: 'Спільна', short: 'Спільна', sub: 'спільна каса' }];
+  let os = S.members.filter(m => m.id !== S.me.id);
+  if (os.length > 1) os = os.filter(m => m.rate || m.wallet.paid || m.wallet.spent || m.wallet.given);
+  os.forEach(m => list.push({ k: 'm' + m.row, look: 'partner', ic: '💞', t: (os.length === 1 ? 'Твоя · ' : '') + m.name, short: m.name, sub: 'ЗП на руках', m }));
+  return list;
+}
+const FUND_KINDS = ['income', 'expense', 'salary', 'save', 'unsave', 'transfer', 'contrib'];
+const OWN_KINDS = ['own', 'owntransfer', 'salary', 'contrib'];
+function cardOps(c) {
+  return S.ops.map(op).filter(o => c.k === 'shared' ? FUND_KINDS.includes(o.kind) : OWN_KINDS.includes(o.kind) && o.member === c.m.name);
+}
+const isSpend = (o, c) => c.k === 'shared' ? o.kind === 'expense' : o.kind === 'own' && o.member === c.m.name;
+function cardData(c) {
+  const w = c.k === 'shared' ? S.fund : c.m.wallet, mk = mkey(Date.now());
+  const d = { card: w.card || 0, cash: w.cash || 0, spent: { cash: 0, card: 0 }, cats: {}, contrib: {} };
+  d.left = d.card + d.cash;
+  S.ops.forEach(a => {
+    const o = op(a);
+    if (mkey(o.ts) !== mk) return;
+    if (o.kind === 'contrib') d.contrib[o.member] = (d.contrib[o.member] || 0) + o.amount;
+    if (!isSpend(o, c)) return;
+    d.spent[o.method] += o.amount;
+    const k = o.cat || 'Інше'; d.cats[k] = (d.cats[k] || 0) + o.amount;
+  });
+  return d;
+}
+function personColor(name) {
+  if (name === S.me.name) return LOOK.color.me;
+  const others = S.members.filter(m => m.id !== S.me.id).map(m => m.name), i = Math.max(0, others.indexOf(name));
+  return [LOOK.color.partner, '#e0703a', '#16a3a8', '#d9a520', '#d1527e'][i % 5];
+}
+function contribBar(con) {
+  const ns = Object.keys(con).sort((a, b) => con[b] - con[a]), total = ns.reduce((s, n) => s + con[n], 0);
+  if (!total) return '<div class="cbar"><i style="flex-grow:1;background:rgba(255,255,255,.14);font-weight:600">🤝 Цього місяця ще ніхто не скидався</i></div>';
+  return `<div class="cbar" title="Вклад у спільну за ${monthName()} · разом ${fmt(total)}">${ns.map(n => `<i style="flex-grow:${con[n] / total};background:${personColor(n)}">${esc(n.split(' ')[0])} ${Math.round(con[n] * 100 / total)}% · ${fmt(con[n], false)}</i>`).join('')}</div>`;
+}
+function cardHtml(c) {
+  const d = cardData(c), sp = sum(d.spent), had = d.left + sp, used = had > 0 ? Math.min(100, Math.round(sp * 100 / had)) : 0;
+  const rows = (card, cash, minus) => `<div class="rows"><div>💳 Картка<b>${minus && card ? '−' : ''}${fmt(card)}</b></div><div>💵 Готівка<b>${minus && cash ? '−' : ''}${fmt(cash)}</b></div></div>`;
+  return `<div class="slide"><div class="wcard" style="${cardStyle(c.look)}"><div class="who"><span class="ic">${c.ic}</span>${esc(c.t)}</div>
+      <div class="wlbl">Залишок · ${c.sub}</div><div class="wbig">${fmt(d.left)}</div>${rows(d.card, d.cash)}${c.k === 'shared' ? contribBar(d.contrib) : ''}</div>
+    <div class="wcard scard" style="${cardStyle('spent')}"><div class="who"><span class="ic">🧾</span>Витрачено · ${esc(c.short)}</div>
+      <div class="wlbl">Загалом за ${monthName()}${had > 0 ? ' · ' + used + '% від наявного' : ''}</div><div class="wbig">${sp ? '−' : ''}${fmt(sp)}</div>
+      ${rows(d.spent.card, d.spent.cash, 1)}<div class="sbar"><i style="width:${used}%"></i></div></div></div>`;
+}
+function cardBody(c) {
+  const d = cardData(c);
+  const acts = c.k === 'me' ? [['➖', 'Витрата', "openAdd('expense',{src:'own'})"], ['🤝', 'Скинутись у спільну', "openAdd('contrib')", 1], ['🔁', 'Гот ↔ Карт', "openAdd('transfer',{src:'own'})"]]
+    : c.k === 'shared' ? [['➖', 'Витрата', "openAdd('expense',{src:'fund'})"], ['➕', 'Прихід', "openAdd('income')"], ['👤', 'Видати ЗП', "openAdd('salary')"], ['🔁', 'Переказ', "openAdd('transfer',{src:'fund'})"]]
+    : [['👤', 'Видати ЗП', `openAdd('salary',{member:${c.m.row}})`], ['🧾', 'Записи', `memberHist(${c.m.row})`]];
+  let h = `<div class="acts">${acts.map(([i, t, f, hl]) => `<button class="act ${hl ? 'hl' : ''}" onclick="${f}"><span>${i}</span>${t}</button>`).join('')}</div>`;
+  const list = Object.keys(d.cats).map(k => [k, d.cats[k]]).sort((a, b) => b[1] - a[1]), total = sum(d.spent);
+  h += `<div class="sec"><h3>На що пішло</h3><span>${monthName()} · ${esc(c.short.toLowerCase())}</span></div>`;
+  h += list.length ? `<div class="ctiles">${list.map(([k, v], i) => {
+    const col = catColor(k), p = Math.round(v * 100 / total), wide = list.length % 2 === 1 && i === list.length - 1;
+    const num = `<div class="pc">${p}%</div><div class="sm">${fmt(v)}</div>`;
+    return `<div class="ctile ${wide ? 'wide' : ''}" style="background:color-mix(in srgb, ${col} 17%, var(--card));color:${col}"><div class="nm">${catIc(k)} ${esc(k)}</div>
+      ${wide ? `<div style="text-align:right">${num}</div>` : `<div>${num}</div>`}<div class="fill" style="width:${p}%"></div></div>`;
+  }).join('')}</div>` : '<div class="card"><div class="empty" style="padding:14px">Цього місяця витрат ще немає</div></div>';
+  const last = cardOps(c).slice(-6).reverse(), ctx = c.k === 'shared' ? 'fund' : 'own';
+  h += `<div class="sec"><h3>Останнє</h3><button onclick="${c.m ? `memberHist(${c.m.row})` : "go('history')"}">Усі →</button></div>
+    <div class="card" style="padding:6px 12px"><div class="list">${last.length ? last.map(o => itemHtml(o, ctx)).join('') : '<div class="empty">Записів ще немає</div>'}</div></div>`;
+  return h;
+}
+function memberHist(row) { const m = S.members.find(x => x.row === row); hist.q = m ? m.name : ''; hist.f = 'all'; go('history'); }
 function viewHome() {
-  const f = S.fund, me = meM(), w = me.wallet;
-  const pots = Object.keys(S.pots).filter(n => sum(S.pots[n])).sort();
-  const potsTotal = pots.reduce((s, n) => s + sum(S.pots[n]), 0);
-  const ops = S.ops.map(op), now = new Date(), mk = now.getFullYear() + '-' + pad(now.getMonth() + 1);
-  let inc = 0, exp = 0, sal = 0;
-  ops.forEach(o => { if (dkey(new Date(o.ts)).slice(0, 7) !== mk) return; if (o.kind === 'income') inc += o.amount; else if (o.kind === 'expense') exp += o.amount; else if (o.kind === 'salary') sal += o.amount; });
-  let h = `<div class="card hero"><div class="label">🏦 Каса — вільні гроші</div><div class="big ${sum(f) < 0 ? 'neg' : ''}">${fmt(sum(f))}</div>
-    <div class="row"><div class="pill">💳 Картка<b class="${f.card < 0 ? 'neg' : ''}">${fmt(f.card)}</b></div><div class="pill">💵 Готівка<b class="${f.cash < 0 ? 'neg' : ''}">${fmt(f.cash)}</b></div></div></div>`;
-  h += `<div class="card"><h3>${MONTHS1[now.getMonth()]} <button onclick="go('reports')">Звіт →</button></h3><div class="grid2">
-    <div class="tile"><span>➕ Прихід</span><b class="plus">${fmt(inc)}</b></div><div class="tile"><span>➖ Витрати з каси</span><b class="minus">${fmt(exp)}</b></div>
-    <div class="tile"><span>👤 ЗП видано</span><b class="blue">${fmt(sal)}</b></div><div class="tile"><span>📈 Різниця</span><b>${fmt(inc - exp - sal)}</b></div></div></div>`;
-  if (w.paid || w.spent) {
-    h += `<div class="card"><h3>👛 Моя ЗП на руках</h3><div style="font-size:24px;font-weight:700" class="${w.rest < 0 ? 'neg' : ''}">${fmt(w.rest)}</div>
-      <div class="hintline">💳 ${fmt(w.card)} · 💵 ${fmt(w.cash)} · видано ${fmt(w.paid)}, витрачено ${fmt(w.spent)}</div></div>`;
-  }
+  const cs = cardsList();
+  if (cur >= cs.length) cur = 0;
+  let h = `<div class="cards" id="cards">${cs.map(cardHtml).join('')}</div>
+    <div class="dots" id="dots">${cs.map((_, i) => `<i class="${i === cur ? 'on' : ''}"></i>`).join('')}</div><div id="cardBody">${cardBody(cs[cur])}</div>`;
+  const pots = Object.keys(S.pots).filter(n => sum(S.pots[n])).sort(), potsTotal = pots.reduce((s, n) => s + sum(S.pots[n]), 0);
   h += `<div class="card"><h3>🐷 Накопичення <button onclick="openAdd('pot')">＋ Відкласти</button></h3>` +
     (pots.length ? pots.map(n => `<div class="kv"><span>${esc(n)}</span><b>${fmt(sum(S.pots[n]))}</b></div>`).join('') + (pots.length > 1 ? `<div class="kv" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><span>Разом</span><b>${fmt(potsTotal)}</b></div>` : '')
       : '<div class="hintline" style="margin:0">Поки порожньо.</div>') + '</div>';
-  const last = ops.slice(-6).reverse();
-  h += `<div class="card"><h3>Останні записи <button onclick="go('history')">Усі →</button></h3><div class="list">${last.length ? last.map(itemHtml).join('') : '<div class="empty">Записів ще немає. Натисніть ＋ внизу.</div>'}</div></div>`;
   h += `<div class="hintline" style="text-align:center;margin:4px 0 14px"><a href="#" onclick="openSheetUrl();return false" style="color:var(--link)">📋 Відкрити Google-таблицю</a></div>`;
   return h;
+}
+function setupCards() {
+  const el = $('#cards'); if (!el) return;
+  el.scrollLeft = cur * el.clientWidth;
+  el.onscroll = () => {
+    const i = Math.round(el.scrollLeft / el.clientWidth);
+    if (i === cur || i < 0 || i >= el.children.length) return;
+    cur = i; haptic();
+    document.querySelectorAll('#dots i').forEach((x, j) => x.classList.toggle('on', j === cur));
+    $('#cardBody').innerHTML = cardBody(cardsList()[cur]);
+  };
 }
 
 function opTitle(o) {
@@ -280,27 +517,32 @@ function opTitle(o) {
   if (o.kind === 'owntransfer') return 'Переказ ЗП ' + MI[o.method] + '→' + MI[o.to];
   if (o.kind === 'save') return 'Відкладено «' + o.pot + '»';
   if (o.kind === 'unsave') return 'Знято з «' + o.pot + '»';
+  if (o.kind === 'contrib') return 'У спільну · ' + o.member;
   return KIND[o.kind].t;
 }
 function opSub(o) {
   const parts = [];
-  if (o.kind === 'own') parts.push('з ЗП ' + o.member);
+  if (o.kind === 'contrib') { if (o.cat) parts.push('на ' + o.cat.toLowerCase()); parts.push(MI[o.method]); }
+  else if (o.kind === 'own') parts.push('з ЗП ' + o.member);
   else if (o.kind === 'owntransfer') parts.push(o.member);
   else if (o.kind !== 'transfer') parts.push(MI[o.method]);
   if (o.comment) parts.push(o.comment);
   parts.push(o.author);
   return parts.join(' · ');
 }
-function itemHtml(o) {
+function itemHtml(o, ctx) {
   const k = KIND[o.kind] || KIND.transfer;
-  const sign = o.kind === 'income' ? '+' : (o.kind === 'expense' || o.kind === 'own' || o.kind === 'salary') ? '−' : '';
+  let sign = o.kind === 'income' ? '+' : (o.kind === 'expense' || o.kind === 'own' || o.kind === 'salary') ? '−' : '', cls = k.c;
+  // на особистій картці ЗП — це прихід, вклад — мінус; у спільній вклад — плюс
+  if (ctx === 'own' && o.kind === 'salary') { sign = '+'; cls = 'plus'; }
+  if (o.kind === 'contrib') { sign = ctx === 'own' ? '−' : '+'; cls = ctx === 'own' ? 'minus' : 'plus'; }
   return `<button class="item" onclick="openOp(${o.id})"><div class="ava" style="background:${k.bg}">${k.i}</div>
     <div class="mid"><div class="t">${esc(opTitle(o))}</div><div class="s">${esc(opSub(o))}</div></div>
-    <div class="amt ${k.c}">${sign}${fmt(o.amount)}</div></button>`;
+    <div class="amt ${cls}">${sign}${fmt(o.amount)}</div></button>`;
 }
 
 // ---------- історія ----------
-const FILTERS = [['all', 'Усі'], ['exp', 'Витрати'], ['inc', 'Прихід'], ['sal', 'ЗП'], ['tr', 'Перекази'], ['pot', 'Накопичення'], ['mine', 'Мої']];
+const FILTERS = [['all', 'Усі'], ['exp', 'Витрати'], ['inc', 'Прихід'], ['sal', 'ЗП'], ['tr', 'Перекази'], ['pot', 'Накопичення'], ['con', '🤝 Вклади'], ['mine', 'Мої']];
 function histMatch(o) {
   const f = hist.f;
   if (f === 'exp' && o.kind !== 'expense' && o.kind !== 'own') return false;
@@ -308,6 +550,7 @@ function histMatch(o) {
   if (f === 'sal' && o.kind !== 'salary') return false;
   if (f === 'tr' && o.kind !== 'transfer' && o.kind !== 'owntransfer') return false;
   if (f === 'pot' && o.kind !== 'save' && o.kind !== 'unsave') return false;
+  if (f === 'con' && o.kind !== 'contrib') return false;
   if (f === 'mine' && o.authorId !== S.me.id && o.member !== S.me.name) return false;
   if (hist.q) {
     const q = hist.q.toLowerCase();
@@ -335,7 +578,7 @@ function openOp(id) {
   haptic();
   const d = new Date(o.ts), k = KIND[o.kind];
   const rows = [['Тип', k.t], ['Сума', fmt(o.amount)], ['Дата', dayLabel(dkey(d)) + ', ' + hm(o.ts)]];
-  if (o.cat) rows.push(['Категорія', o.cat]);
+  if (o.cat) rows.push([o.kind === 'contrib' ? 'На що' : 'Категорія', o.cat]);
   if (o.member) rows.push(['Учасник', o.member]);
   if (o.pot) rows.push(['Накопичення', o.pot]);
   rows.push([o.kind.includes('transfer') ? 'Напрямок' : 'Спосіб', o.kind.includes('transfer') ? ML[o.method] + ' → ' + ML[o.to] : ML[o.method]]);
@@ -363,11 +606,106 @@ function range() {
   return a <= b ? [a, b] : [b, a];
 }
 const showDate = k => k.slice(8) + '.' + k.slice(5, 7) + '.' + k.slice(0, 4);
+// ---------- графіки: по тижнях / по місяцях ----------
+let stv = { per: 'week', scope: 'shared' };
+const SHORT_M = ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'];
+const shortN = c => { const v = c / 100; return v >= 1000 ? String(Math.round(v / 100) / 10).replace('.', ',') + 'к' : String(Math.round(v)); };
+function buckets(per) {
+  const n = new Date(), out = [];
+  if (per === 'week') {
+    const mon = new Date(n.getFullYear(), n.getMonth(), n.getDate() - ((n.getDay() + 6) % 7));
+    for (let i = 7; i >= 0; i--) {
+      const a = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() - 7 * i), b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 7);
+      out.push({ a: +a, b: +b, l: a.getDate() + '.' + pad(a.getMonth() + 1) });
+    }
+  } else {
+    for (let i = 5; i >= 0; i--) {
+      const a = new Date(n.getFullYear(), n.getMonth() - i, 1), b = new Date(n.getFullYear(), n.getMonth() - i + 1, 1);
+      out.push({ a: +a, b: +b, l: SHORT_M[a.getMonth()] });
+    }
+  }
+  return out;
+}
+const CH = { W: 320, H: 150, top: 16, bot: 20 };
+function barsSvg(data, labels, col) {
+  const { W, H, top, bot } = CH, n = data.length, max = Math.max(1, ...data) * 1.12, bw = W / n, avg = data.reduce((a, b) => a + b, 0) / n;
+  const y = v => top + (H - top - bot) * (1 - v / max);
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  data.forEach((v, i) => {
+    const x = i * bw + bw * .18, w = bw * .64, L = i === n - 1;
+    s += `<rect x="${x}" y="${y(v)}" width="${w}" height="${Math.max(0, H - bot - y(v))}" rx="6" fill="${col}" opacity="${L ? 1 : .45}"/>`;
+    if (v) s += `<text x="${x + w / 2}" y="${y(v) - 4}" text-anchor="middle" style="font-weight:${L ? 700 : 500}${L ? ';fill:var(--text)' : ''}">${shortN(v)}</text>`;
+    s += `<text x="${x + w / 2}" y="${H - 5}" text-anchor="middle">${labels[i]}</text>`;
+  });
+  if (avg) s += `<line x1="0" x2="${W}" y1="${y(avg)}" y2="${y(avg)}" stroke="var(--hint)" stroke-dasharray="4 4" stroke-width="1"/>`;
+  return s + '</svg>';
+}
+function stackSvg(series, labels) {
+  const { W, H, top, bot } = CH, n = labels.length, bw = W / n;
+  const tot = labels.map((_, i) => series.reduce((s, x) => s + x.data[i], 0)), max = Math.max(1, ...tot) * 1.1;
+  const hh = v => (H - top - bot) * v / max;
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  labels.forEach((l, i) => {
+    const x = i * bw + bw * .18, w = bw * .64; let yy = H - bot;
+    series.forEach(x0 => { const h = hh(x0.data[i]); if (!h) return; yy -= h; s += `<rect x="${x}" y="${yy}" width="${w}" height="${h}" rx="4" fill="${x0.col}"/>`; });
+    if (tot[i]) s += `<text x="${x + w / 2}" y="${yy - 4}" text-anchor="middle">${shortN(tot[i])}</text>`;
+    s += `<text x="${x + w / 2}" y="${H - 5}" text-anchor="middle">${l}</text>`;
+  });
+  return s + '</svg>';
+}
+function statsHtml() {
+  const cs = cardsList(), c = cs.find(x => x.k === stv.scope) || cs[1];
+  stv.scope = c.k;
+  const B = buckets(stv.per), n = B.length, ops = S.ops.map(op), idx = ts => B.findIndex(b => ts >= b.a && ts < b.b);
+  const data = B.map(() => 0), cats = {}, con = {}, ppl = {};
+  ops.forEach(o => {
+    const i = idx(o.ts); if (i < 0) return;
+    if (o.kind === 'contrib') { (con[o.member] = con[o.member] || B.map(() => 0))[i] += o.amount; }
+    if (i === n - 1 && (o.kind === 'expense' || o.kind === 'own')) {
+      const who = o.kind === 'own' ? o.member : ((S.members.find(m => m.id === o.authorId) || {}).name || o.author);
+      const p = ppl[who] = ppl[who] || { fund: 0, own: 0 }; p[o.kind === 'own' ? 'own' : 'fund'] += o.amount;
+    }
+    if (!isSpend(o, c)) return;
+    data[i] += o.amount;
+    if (i === n - 1) cats[o.cat || 'Інше'] = (cats[o.cat || 'Інше'] || 0) + o.amount;
+  });
+  const curL = stv.per === 'week' ? 'цей тиждень' : 'цей місяць', prevL = stv.per === 'week' ? 'минулим тижнем' : 'минулим місяцем';
+  const last = data[n - 1], prev = data[n - 2], diff = prev ? Math.round((last - prev) * 100 / prev) : null;
+  const avg = data.reduce((a, b) => a + b, 0) / n;
+  let h = `<div class="seg" style="margin-bottom:10px">${[['week', 'По тижнях'], ['month', 'По місяцях']].map(([k, t]) => `<button class="${stv.per === k ? 'on' : ''}" onclick="stv.per='${k}';haptic();render()">${t}</button>`).join('')}</div>
+    <div class="chips" style="margin-bottom:10px">${cs.map(x => `<button class="chip ${x.k === c.k ? 'on' : ''}" onclick="stv.scope='${x.k}';haptic();render()">${x.ic} ${esc(x.short)}</button>`).join('')}</div>`;
+  h += `<div class="card"><div class="grid2"><div class="tile"><span>Витрачено за ${curL}</span><b class="minus">${fmt(last)}</b></div>
+    <div class="tile"><span>Порівняно з ${prevL}</span><b>${diff === null ? '—' : (diff > 0 ? '▲ ' : diff < 0 ? '▼ ' : '') + Math.abs(diff) + '%'}</b>${diff ? ` <small class="${diff > 0 ? 'minus' : 'plus'}">${diff > 0 ? 'більше' : 'менше'}</small>` : ''}</div></div></div>`;
+  h += `<div class="card chart"><h3>📊 Витрати ${stv.per === 'week' ? 'по тижнях' : 'по місяцях'} <small style="text-transform:none;letter-spacing:0;font-weight:500">середнє ${fmt(avg)}</small></h3>${barsSvg(data, B.map(b => b.l), LOOK.color[c.look])}</div>`;
+  const givers = Object.keys(con).sort((a, b) => con[b].reduce((s, x) => s + x, 0) - con[a].reduce((s, x) => s + x, 0));
+  if (c.k === 'shared' && givers.length) {
+    const tots = givers.map(g => con[g].reduce((s, x) => s + x, 0)), all = tots.reduce((s, x) => s + x, 0);
+    h += `<div class="card chart"><h3>🤝 Хто скільки вклав у спільну</h3>${stackSvg(givers.map(g => ({ col: personColor(g), data: con[g] })), B.map(b => b.l))}
+      <div class="lg2">${givers.map((g, i) => `<span><i style="background:${personColor(g)}"></i>${esc(g)} · ${fmt(tots[i])} (${Math.round(tots[i] * 100 / all)}%)</span>`).join('')}</div></div>`;
+  }
+  const list = Object.keys(cats).map(k => [k, cats[k]]).sort((a, b) => b[1] - a[1]), total = list.reduce((s, x) => s + x[1], 0);
+  h += `<div class="card"><h3>🍩 На що пішло <small style="text-transform:none;letter-spacing:0;font-weight:500">${curL}</small></h3>` + (total
+    ? `<div class="donut">${donut(list, total)}<div class="legend">${list.slice(0, 7).map(([k, v], i) => `<div><i style="background:${COLORS[i % COLORS.length]}"></i><span>${esc(k)}</span><b>${Math.round(v * 100 / total)}%</b></div>`).join('')}</div></div>`
+    : '<div class="empty" style="padding:14px">Витрат за цей період немає</div>') + '</div>';
+  const rows = [];
+  Object.keys(ppl).forEach(nm => { if (ppl[nm].fund) rows.push([nm + ' — зі спільної', ppl[nm].fund, LOOK.color.shared]); if (ppl[nm].own) rows.push([nm + ' — зі своєї ЗП', ppl[nm].own, personColor(nm)]); });
+  rows.sort((a, b) => b[1] - a[1]);
+  if (rows.length) {
+    const pm = rows[0][1];
+    h += `<div class="card"><h3>👥 Хто скільки витратив <small style="text-transform:none;letter-spacing:0;font-weight:500">${curL}</small></h3>${rows.map(([t, v, col]) =>
+      `<div class="hb"><div class="r"><span>${esc(t)}</span><b>${fmt(v)}</b></div><div class="bar"><i style="width:${Math.max(2, v * 100 / pm)}%;background:${col}"></i></div></div>`).join('')}</div>`;
+  }
+  return h;
+}
 function viewReports() {
+  return `<div class="seg" style="margin-bottom:12px">${[['charts', '📊 Графіки'], ['period', '🧾 Підсумки за період']].map(([k, t]) => `<button class="${rep.view === k ? 'on' : ''}" onclick="rep.view='${k}';haptic();render()">${t}</button>`).join('')}</div>` + (rep.view === 'period' ? viewPeriod() : statsHtml());
+}
+function viewPeriod() {
   const [a, b] = range();
   const ops = S.ops.map(op).filter(o => { const k = dkey(new Date(o.ts)); return k >= a && k <= b; });
   const inc = { cash: 0, card: 0 }, exp = { cash: 0, card: 0 }, cats = {}, own = {}, sal = {};
   let saved = 0, taken = 0, ownTotal = 0;
+  const con = {};
   ops.forEach(o => {
     const m = o.method;
     if (o.kind === 'income') inc[m] += o.amount;
@@ -375,6 +713,7 @@ function viewReports() {
     else if (o.kind === 'own') { ownTotal += o.amount; own[o.member] = (own[o.member] || 0) + o.amount; if (rep.withOwn) cats[o.cat || '—'] = (cats[o.cat || '—'] || 0) + o.amount; }
     else if (o.kind === 'salary') sal[o.member] = (sal[o.member] || 0) + o.amount;
     else if (o.kind === 'save') saved += o.amount; else if (o.kind === 'unsave') taken += o.amount;
+    else if (o.kind === 'contrib') con[o.member] = (con[o.member] || 0) + o.amount;
   });
   const salT = Object.values(sal).reduce((s, x) => s + x, 0);
   let h = `<div class="chips" style="margin-bottom:10px">${PRESETS.map(([k, t]) => `<button class="chip ${rep.p === k ? 'on' : ''}" onclick="setPreset('${k}')">${t}</button>`).join('')}</div>`;
@@ -399,6 +738,8 @@ function viewReports() {
   const salKeys = Object.keys(sal).sort((x, y) => sal[y] - sal[x]);
   if (salKeys.length) h += `<div class="card"><h3>👤 ЗП видано</h3>${salKeys.map(n => `<div class="kv"><span>${esc(n)}</span><b>${fmt(sal[n])}</b></div>`).join('')}</div>`;
   const ownKeys = Object.keys(own).sort((x, y) => own[y] - own[x]);
+  const conKeys = Object.keys(con).sort((x, y) => con[y] - con[x]), conT = conKeys.reduce((s2, n) => s2 + con[n], 0);
+  if (conKeys.length) h += `<div class="card"><h3>🤝 Вклади у спільну · ${fmt(conT)}</h3>${conKeys.map(n => `<div class="kv"><span>${esc(n)}</span><b>${fmt(con[n])} <small style="color:var(--hint);font-weight:500">${Math.round(con[n] * 100 / conT)}%</small></b></div>`).join('')}</div>`;
   if (ownKeys.length) h += `<div class="card"><h3>👛 Витрати з власних ЗП</h3>${ownKeys.map(n => `<div class="kv"><span>${esc(n)}</span><b>${fmt(own[n])}</b></div>`).join('')}<div class="hintline">Не з каси — з уже виданої зарплати.</div></div>`;
   return h;
 }
@@ -427,15 +768,15 @@ function viewPeople() {
       ${m.rate ? `<div class="kv" style="margin-top:6px"><span>Видано за місяць</span><b>${fmt(m.paidMonth)} з ${fmt(m.rate)}</b></div><div class="bar"><i style="width:${pct}%"></i></div>
       <div class="kv"><span>Ще видати</span><b class="${m.restMonth ? 'blue' : ''}">${m.restMonth ? fmt(m.restMonth) : '✅ видано'}</b></div>`
         : `<div class="kv" style="margin-top:6px"><span>Видано за місяць</span><b>${fmt(m.paidMonth)}</b></div>`}
-      ${w.paid || w.spent ? `<div class="kv"><span>👛 На руках</span><b class="${w.rest < 0 ? 'neg' : ''}">${fmt(w.rest)}</b></div><div class="hintline" style="margin-top:0;text-align:right">💳 ${fmt(w.card)} · 💵 ${fmt(w.cash)}</div>` : ''}
+      ${w.paid || w.spent || w.given ? `<div class="kv"><span>👛 На руках</span><b class="${w.rest < 0 ? 'neg' : ''}">${fmt(w.rest)}</b></div><div class="hintline" style="margin-top:0;text-align:right">💳 ${fmt(w.card)} · 💵 ${fmt(w.cash)}</div>` : ''}
     </div>`;
   }).join('') + '<div class="hintline" style="text-align:center;margin-bottom:14px">Оклад змінюється в боті: ⚙️ Налаштування → Оклад учаснику</div>';
 }
 
 // ---------- форма ----------
-const TYPES = [['expense', '➖ Витрата'], ['income', '➕ Прихід'], ['salary', '👤 ЗП'], ['transfer', '🔁 Переказ'], ['pot', '🐷 Накопичення']];
+const TYPES = [['expense', '➖ Витрата'], ['contrib', '🤝 У спільну'], ['income', '➕ Прихід'], ['salary', '👤 ЗП'], ['transfer', '🔁 Переказ'], ['pot', '🐷 Накопичення']];
 function openAdd(type, preset) {
-  F = Object.assign({ type: type || 'expense', src: 'fund', method: 'card', cat: '', member: null, potMode: 'save', pot: '', dir: 'cash', amount: '', comment: '', newCat: false, newPot: false }, F && F.keep ? F : {}, preset || {});
+  F = Object.assign({ type: type || 'expense', src: 'fund', method: 'card', cat: '', member: null, potMode: 'save', pot: '', dir: 'cash', amount: '', comment: '', newCat: false, newPot: false, purpose: 'Продукти', ownPurpose: false }, F && F.keep ? F : {}, preset || {});
   F.type = type || F.type;
   haptic(); renderForm(); openSheet(null);
   setTimeout(() => { const a = $('#amt'); if (a && !F.amount) a.focus(); }, 280);
@@ -458,6 +799,11 @@ function renderForm() {
     h += `<div class="field"><label>Чим платили</label>${seg('method', [['card', '💳 Картка'], ['cash', '💵 Готівка']])}</div>`;
     h += `<div class="field"><label>Категорія</label><div class="chips wrapc">${S.cats.map(c => `<button class="chip ${F.cat === c ? 'on' : ''}" onclick="F.newCat=false;setF('cat',${esc(JSON.stringify(c))})">${esc(c)}</button>`).join('')}<button class="chip ${F.newCat ? 'on' : ''}" onclick="F.newCat=!F.newCat;renderForm()">＋ Нова</button></div>
       ${F.newCat ? `<div style="display:flex;gap:8px;margin-top:8px"><input class="text" id="nc" placeholder="Назва категорії" maxlength="40"><button class="chip on" onclick="addCat()">Додати</button></div>` : ''}</div>`;
+  } else if (t === 'contrib') {
+    h += `<div class="hintline" style="margin-top:8px">Гроші перейдуть з вашої ЗП (👛 ${fmt(w.rest)}) у спільну касу (🏠 ${fmt(sum(f))})</div>`;
+    h += `<div class="field"><label>На що</label><div class="chips wrapc">${PURPOSES.map(p => `<button class="chip ${!F.ownPurpose && F.purpose === p ? 'on' : ''}" onclick="F.ownPurpose=false;setF('purpose',${esc(JSON.stringify(p))})">${catIc(p)} ${esc(p)}</button>`).join('')}<button class="chip ${F.ownPurpose ? 'on' : ''}" onclick="F.ownPurpose=true;F.purpose='';renderForm()">✏️ Своє</button></div>
+      ${F.ownPurpose ? `<input class="text" style="margin-top:8px" placeholder="Напр. Відпустка" maxlength="40" value="${esc(F.purpose)}" oninput="F.purpose=this.value">` : ''}</div>`;
+    h += `<div class="field"><label>Звідки</label>${seg('method', [['card', '💳 Моя картка', fmt(w.card, false)], ['cash', '💵 Моя готівка', fmt(w.cash, false)]])}</div>`;
   } else if (t === 'income') {
     h += `<div class="field"><label>Куди надійшли</label>${seg('method', [['card', '💳 Картка'], ['cash', '💵 Готівка']])}</div>`;
   } else if (t === 'salary') {
@@ -480,6 +826,7 @@ function renderForm() {
   $('#sheetBody').innerHTML = h;
   chk();
 }
+const PURPOSES = ['Продукти', 'Хата', 'Комуналка', 'Подарунок', 'Інше'];
 function formError() {
   if (!parseAmount(F.amount)) return 'Вкажіть суму';
   if (F.type === 'salary' && !F.member) return 'Оберіть, кому';
@@ -497,6 +844,7 @@ async function submitForm() {
   if (formError() || busy) return;
   const t = F.type, body = { amount: parseAmount(F.amount), method: F.method, comment: F.comment };
   if (t === 'expense') Object.assign(body, { kind: F.src === 'own' ? 'own' : 'expense', category: F.cat || 'Інше' });
+  else if (t === 'contrib') Object.assign(body, { kind: 'contrib', category: String(F.purpose || '').trim() });
   else if (t === 'income') body.kind = 'income';
   else if (t === 'salary') Object.assign(body, { kind: 'salary', member: F.member });
   else if (t === 'transfer') Object.assign(body, { kind: F.src === 'own' ? 'owntransfer' : 'transfer', method: F.dir });
@@ -525,7 +873,7 @@ function closeSheet() {
 function go(t) { tab = t; hist.focus = 0; haptic(); render(); window.scrollTo(0, 0); }
 function openSheetUrl() { if (tg && tg.openLink && tg.initData) tg.openLink(S.sheetUrl); else window.open(S.sheetUrl, '_blank'); }
 document.querySelectorAll('nav [data-tab]').forEach(b => b.onclick = () => S && go(b.dataset.tab));
-$('#fab').onclick = () => S && openAdd(tab === 'people' ? 'salary' : 'expense');
+$('#fab').onclick = () => S && openAdd(tab === 'people' ? 'salary' : 'expense', tab === 'home' ? { src: (cardsList()[cur] || {}).k === 'me' ? 'own' : 'fund' } : null);
 $('#shade').onclick = closeSheet;
 if (tg) {
   tg.ready(); tg.expand();
@@ -548,6 +896,9 @@ function demoInit() {
     if (d % 30 === 4) { add(d, 'salary', 2000000, 'card', { member: 'Марія', author: 'Андрій' }); add(d, 'salary', 2500000, 'card', { member: 'Андрій' }); }
     if (d % 3 === 0) add(d, 'expense', (rnd(90) + 10) * 1000, rnd(2) ? 'card' : 'cash', { cat: cats[rnd(9)], author: rnd(2) ? 'Марія' : 'Андрій', authorId: rnd(2) + 1 });
     if (d % 9 === 2) add(d, 'own', (rnd(30) + 5) * 1000, 'card', { cat: 'Кафе', member: 'Марія', author: 'Марія', authorId: 2, comment: 'обід' });
+    if (d % 7 === 1) add(d, 'own', (rnd(40) + 8) * 1000, rnd(2) ? 'card' : 'cash', { cat: ['Кафе', 'Одяг', 'Транспорт', 'Розваги'][rnd(4)], member: 'Андрій' });
+    if (d % 10 === 3) add(d, 'contrib', (rnd(4) + 2) * 100000, 'card', { cat: 'Продукти', member: 'Андрій' });
+    if (d % 12 === 2) add(d, 'contrib', (rnd(5) + 3) * 100000, 'card', { cat: 'Хата', member: 'Марія', author: 'Марія', authorId: 2 });
     if (d === 20) add(d, 'save', 500000, 'card', { pot: 'Відпустка' });
     if (d === 10) add(d, 'transfer', 300000, 'cash', { to: 'card' });
   }
@@ -556,7 +907,7 @@ function demoInit() {
 function demoState() {
   const fund = { cash: 0, card: 0 }, pots = {}, mk = dkey(new Date()).slice(0, 7);
   const pot = n => pots[n] || (pots[n] = { cash: 0, card: 0 });
-  const ms = D.members.map(m => Object.assign({}, m, { paidMonth: 0, wallet: { paid: 0, spent: 0, rest: 0, cash: 0, card: 0 } }));
+  const ms = D.members.map(m => Object.assign({}, m, { paidMonth: 0, wallet: { paid: 0, spent: 0, given: 0, rest: 0, cash: 0, card: 0 } }));
   const mb = n => ms.find(m => m.name === n);
   D.ops.forEach(a => {
     const o = op(a), m = o.method;
@@ -564,12 +915,13 @@ function demoState() {
     else if (o.kind === 'expense') fund[m] -= o.amount;
     else if (o.kind === 'salary') { fund[m] -= o.amount; const x = mb(o.member); if (x) { x.wallet.paid += o.amount; x.wallet[m] += o.amount; if (dkey(new Date(o.ts)).slice(0, 7) === mk) x.paidMonth += o.amount; } }
     else if (o.kind === 'own') { const x = mb(o.member); if (x) { x.wallet.spent += o.amount; x.wallet[m] -= o.amount; } }
+    else if (o.kind === 'contrib') { fund[m] += o.amount; const x = mb(o.member); if (x) { x.wallet.given += o.amount; x.wallet[m] -= o.amount; } }
     else if (o.kind === 'owntransfer') { const x = mb(o.member); if (x) { x.wallet[m] -= o.amount; x.wallet[o.to] += o.amount; } }
     else if (o.kind === 'save') { fund[m] -= o.amount; pot(o.pot)[m] += o.amount; }
     else if (o.kind === 'unsave') { fund[m] += o.amount; pot(o.pot)[m] -= o.amount; }
     else if (o.kind === 'transfer') { fund[m] -= o.amount; fund[o.to] += o.amount; }
   });
-  ms.forEach(x => { x.wallet.rest = x.wallet.paid - x.wallet.spent; x.restMonth = Math.max(x.rate - x.paidMonth, 0); });
+  ms.forEach(x => { x.wallet.rest = x.wallet.paid - x.wallet.spent - x.wallet.given; x.restMonth = Math.max(x.rate - x.paidMonth, 0); });
   return { me: { id: 1, name: 'Андрій' }, currency: 'грн', bot: 'demo_bot', sheetUrl: 'https://docs.google.com/spreadsheets', cats: D.cats.slice(), fund, pots, members: ms, ops: D.ops.slice() };
 }
 async function demoApi(action, b) {
@@ -578,7 +930,7 @@ async function demoApi(action, b) {
   let res = {};
   if (action === 'add') {
     const id = Math.max(0, ...D.ops.map(o => o[0])) + 1, m = D.members.find(x => x.row === b.member);
-    const own = b.kind === 'own' || b.kind === 'owntransfer';
+    const own = b.kind === 'own' || b.kind === 'owntransfer' || b.kind === 'contrib';
     D.ops.push([id, Date.now(), b.kind, b.amount, b.method, b.kind.includes('transfer') ? (b.method === 'cash' ? 'card' : 'cash') : '', b.category || '', own ? 'Андрій' : (m ? m.name : ''), b.pot || '', b.comment || '', 'Андрій', 1]);
     res = { id, msg: '#' + id + ' ' + KIND[b.kind].t + ' ' + fmt(b.amount) };
   } else if (action === 'cancel') { D.ops = D.ops.filter(o => o[0] !== b.id); res = { msg: 'ok' }; }
@@ -587,6 +939,7 @@ async function demoApi(action, b) {
   return res;
 }
 
+applyLook();
 if (!DEMO && !API) showError('AUTH'); else load();
 </script>
 </body>

@@ -413,7 +413,7 @@ async function api(action, body = {}) {
 }
 async function load(quiet) {
   const b = $('#refresh'); if (b) b.classList.add('spin');
-  try { const d = await api('state'); setState(d.state); render(); }
+  try { const d = await api('state'); setState(d.state); if (quiet && tab === 'shop' && $('#shopBox')) renderShop(); else render(); }
   catch (e) { if (!quiet || !S) showError(e); }
   finally { const b2 = $('#refresh'); if (b2) b2.classList.remove('spin'); }
 }
@@ -902,7 +902,11 @@ function setState(s) {
   S = s;
   if (mine) S.shop = mine;
 }
-function setShop(shop) { shopSaved = JSON.stringify(shop || []); S.shop = shop || []; renderShop(); }
+function setShop(shop) {
+  const was = JSON.stringify(S.shop);
+  shopSaved = JSON.stringify(shop || []); S.shop = shop || [];
+  if (shopSaved !== was) renderShop(); // без змін не перемальовуємо
+}
 /** Зміну видно одразу; на сервер зміни йдуть по черзі. */
 function shopSend(body, local) {
   local(); shopPending++; shopVer++; renderShop();
@@ -930,7 +934,7 @@ function viewShop() { return '<div id="shopBox"></div>'; }
 function renderShop() {
   const box = $('#shopBox');
   if (!box || tab !== 'shop' || shopDrag) return;
-  const lists = S.shop || [], l = shopList(), inp = $('#si');
+  const lists = S.shop || [], l = shopList(), inp = $('#si'), top = window.scrollY;
   const focus = inp && document.activeElement === inp ? [inp.selectionStart, inp.selectionEnd] : null;
   if (!l) {
     box.innerHTML = `<div class="card"><div class="empty">🛒<br><b>Списків поки немає</b><br>Створіть список — його бачитимуть і зможуть змінювати всі учасники чату</div>
@@ -949,7 +953,8 @@ function renderShop() {
       ${all ? `<div class="slist">${l.items.map(row).join('')}</div>` : '<div class="empty">Додайте перший товар. Кілька можна через кому.</div>'}
       ${all ? `<button class="btn" ${done ? '' : 'disabled'} onclick="openBuy()">${done ? `✅ Затвердити покупку · ${done} з ${all}` : 'Відмітьте куплене'}</button>` : ''}
       ${done && done < all ? '<div class="hintline" style="text-align:center">Невідмічене лишиться у списку</div>' : ''}</div>`;
-  if (focus) { const n = $('#si'); n.focus(); n.setSelectionRange(focus[0], focus[1]); }
+  if (focus) { const n = $('#si'); n.focus({ preventScroll: true }); n.setSelectionRange(focus[0], focus[1]); }
+  if (window.scrollY !== top) window.scrollTo(0, top); // сторінка лишається там, де її прогорнули
 }
 function shopFind(id) { for (const l of S.shop) { const x = l.items.find(i => i.id === id); if (x) return [l, x]; } return []; }
 function shopAdd() {

@@ -88,6 +88,33 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 
 .search { width: 100%; padding: 11px 14px; border-radius: 13px; border: 0; background: var(--card); outline: none; margin-bottom: 10px; }
 
+/* список покупок */
+.srow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.srow:last-child { border-bottom: 0; }
+.srow .ck { width: 26px; height: 26px; flex: none; border-radius: 9px; border: 2px solid var(--hint); display: grid; place-items: center; font-size: 15px; font-weight: 800; color: transparent; }
+.srow.done .ck { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.srow .nm { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; line-height: 1.3; padding: 3px 0; }
+.srow .nm small { display: block; color: var(--hint); font-size: 12px; }
+.srow.done .nm { color: var(--hint); text-decoration: line-through; }
+.srow .x { flex: none; width: 34px; height: 34px; color: var(--hint); font-size: 16px; }
+.shead { display: flex; align-items: center; gap: 6px; }
+.shead b { flex: 1; min-width: 0; font-size: 19px; overflow-wrap: anywhere; }
+.shead button { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--soft); font-size: 15px; }
+.sadd { display: flex; gap: 8px; margin: 12px 0 4px; }
+.sadd .text { flex: 1; min-width: 0; }
+.sadd button { flex: none; width: 46px; border-radius: 13px; background: var(--accent); color: var(--accent-text); font-size: 24px; }
+.srow .grip { flex: none; width: 34px; height: 38px; margin: 0 -6px 0 -8px; color: var(--hint); font-size: 17px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.slist { position: relative; }
+.srow.drag { position: relative; z-index: 3; background: var(--card); border-radius: 12px; border-color: transparent; box-shadow: 0 0 0 2px var(--accent), 0 8px 22px rgba(0,0,0,.2); }
+.srow.drag::after { content: attr(data-pos); position: absolute; top: -13px; left: 50%; transform: translateX(-50%); padding: 3px 11px; border-radius: 999px; background: var(--accent); color: var(--accent-text); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.srow.drag .grip { color: var(--accent); cursor: grabbing; }
+.slot { position: absolute; left: 0; right: 0; z-index: 2; border: 2px dashed var(--accent); border-radius: 12px; background: color-mix(in srgb, var(--accent) 12%, var(--card)); pointer-events: none; }
+.bpick { width: 100%; display: flex; align-items: center; gap: 11px; padding: 11px 13px; margin-bottom: 6px; border-radius: 13px; background: var(--soft); border: 1.5px solid transparent; text-align: left; }
+.bpick span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.bpick i { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--hint); }
+.bpick.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 600; }
+.bpick.on i { border: 6px solid var(--accent); }
+
 /* нижнє меню */
 nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line);
   padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); display: flex; justify-content: space-around; align-items: flex-end; z-index: 5; }
@@ -208,6 +235,7 @@ nav .fab { flex: none; width: 58px; height: 58px; border-radius: 50%; background
 
 <nav id="nav">
   <button data-tab="home" class="on"><span class="i">🏠</span>Головна</button>
+  <button data-tab="shop"><span class="i">🛒</span>Покупки</button>
   <button data-tab="history"><span class="i">🧾</span>Історія</button>
   <button class="fab" id="fab" aria-label="Додати">＋</button>
   <button data-tab="reports"><span class="i">📊</span>Звіти</button>
@@ -385,7 +413,7 @@ async function api(action, body = {}) {
 }
 async function load(quiet) {
   const b = $('#refresh'); if (b) b.classList.add('spin');
-  try { const d = await api('state'); S = d.state; render(); }
+  try { const d = await api('state'); setState(d.state); render(); }
   catch (e) { if (!quiet || !S) showError(e); }
   finally { const b2 = $('#refresh'); if (b2) b2.classList.remove('spin'); }
 }
@@ -400,10 +428,11 @@ function showError(e) {
 // ---------- головна ----------
 function render() {
   document.querySelectorAll('nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  const top = `<div class="top"><h1><span class="sub">Привіт, ${esc(S.me.name.split(' ')[0])} 👋</span>${{ home: 'Фінанси', history: 'Історія', reports: 'Звіти', people: 'Зарплати' }[tab]}</h1>
+  const top = `<div class="top"><h1><span class="sub">Привіт, ${esc(S.me.name.split(' ')[0])} 👋</span>${{ home: 'Фінанси', shop: 'Покупки', history: 'Історія', reports: 'Звіти', people: 'Зарплати' }[tab]}</h1>
     <button class="iconbtn" onclick="openLook()" aria-label="Вигляд">🎨</button><button class="iconbtn" id="refresh" onclick="load()" aria-label="Оновити">↻</button></div>` + (DEMO ? '<div class="demo">Демо-режим: вигадані дані, нічого не зберігається</div>' : '');
-  $('#app').innerHTML = top + ({ home: viewHome, history: viewHistory, reports: viewReports, people: viewPeople }[tab])();
+  $('#app').innerHTML = top + ({ home: viewHome, shop: viewShop, history: viewHistory, reports: viewReports, people: viewPeople }[tab])();
   if (tab === 'home') setupCards();
+  if (tab === 'shop') renderShop();
   if (tab === 'history') { const s = $('#q'); if (s && hist.focus) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }
 }
 
@@ -589,7 +618,7 @@ function openOp(id) {
 }
 async function cancelOp(id) {
   if (!(await confirmBox('Скасувати запис #' + id + '? Він залишиться в таблиці закресленим.'))) return;
-  try { const d = await api('cancel', { id }); S = d.state; closeSheet(); render(); haptic('ok'); toast('↩️ Запис скасовано'); }
+  try { const d = await api('cancel', { id }); setState(d.state); closeSheet(); render(); haptic('ok'); toast('↩️ Запис скасовано'); }
   catch (e) { haptic('err'); toast('❌ ' + e.message); }
 }
 
@@ -837,7 +866,7 @@ function chk() { const b = $('#save'); if (b) { const e = formError(); b.disable
 async function addCat() {
   const name = ($('#nc').value || '').trim();
   if (!name) return;
-  try { const d = await api('addcat', { name }); S = d.state; F.cat = d.category; F.newCat = false; renderForm(); haptic('ok'); }
+  try { const d = await api('addcat', { name }); setState(d.state); F.cat = d.category; F.newCat = false; renderForm(); haptic('ok'); }
   catch (e) { haptic('err'); toast('❌ ' + e.message); }
 }
 async function submitForm() {
@@ -852,10 +881,254 @@ async function submitForm() {
   busy = true; chk();
   try {
     const d = await api('add', body);
-    S = d.state; busy = false; F = null;
+    setState(d.state); busy = false; F = null;
     closeSheet(); render(); haptic('ok');
     toast('✅ ' + (d.msg || 'Записано').split('\n')[0].replace(/^✅\s*/, '').replace(/^#\d+\s*/, ''));
   } catch (e) { busy = false; chk(); haptic('err'); toast('❌ ' + e.message); }
+}
+
+// ---------- список покупок (спільний) ----------
+let shopCur = null, shopDraft = '', shopPending = 0, shopVer = 0, shopSaved = '[]', shopChain = Promise.resolve(), C = null;
+const shopPrices = {}, shopItemCats = {}; // введене не губиться, якщо закрити затвердження
+const newId = () => 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const shopList = () => (S.shop || []).find(l => l.id === shopCur) || (S.shop || [])[0] || null;
+const capt = t => { t = String(t).replace(/\s+/g, ' ').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+
+/** Приймає новий стан, не затираючи ще не надісланих змін у списку. */
+function setState(s) {
+  const mine = shopPending && S ? S.shop : null;
+  s.shop = s.shop || [];
+  shopSaved = JSON.stringify(s.shop);
+  S = s;
+  if (mine) S.shop = mine;
+}
+function setShop(shop) { shopSaved = JSON.stringify(shop || []); S.shop = shop || []; renderShop(); }
+/** Зміну видно одразу; на сервер зміни йдуть по черзі. */
+function shopSend(body, local) {
+  local(); shopPending++; shopVer++; renderShop();
+  shopChain = shopChain.then(() => api('shop', body)).then(d => {
+    shopPending--; shopVer++;
+    if (!shopPending) setShop(d.shop); else shopSaved = JSON.stringify(d.shop);
+    return true;
+  }).catch(e => {
+    shopPending--; shopVer++;
+    haptic('err'); toast('❌ Не збережено: ' + e.message);
+    if (!shopPending) { S.shop = JSON.parse(shopSaved); renderShop(); shopSync(); }
+    return false;
+  });
+  return shopChain;
+}
+/** Підтягує зміни інших учасників. */
+async function shopSync() {
+  if (!S || shopPending) return;
+  const v = shopVer;
+  try { const d = await api('shopget'); if (v === shopVer && !shopPending) setShop(d.shop); } catch (e) { /* спробуємо наступного разу */ }
+}
+setInterval(() => { if (S && tab === 'shop' && !document.hidden) shopSync(); }, 10000);
+
+function viewShop() { return '<div id="shopBox"></div>'; }
+function renderShop() {
+  const box = $('#shopBox');
+  if (!box || tab !== 'shop' || shopDrag) return;
+  const lists = S.shop || [], l = shopList(), inp = $('#si');
+  const focus = inp && document.activeElement === inp ? [inp.selectionStart, inp.selectionEnd] : null;
+  if (!l) {
+    box.innerHTML = `<div class="card"><div class="empty">🛒<br><b>Списків поки немає</b><br>Створіть список — його бачитимуть і зможуть змінювати всі учасники чату</div>
+      <button class="btn" style="margin-top:0" onclick="shopNew()">＋ Створити список</button></div>`;
+    return;
+  }
+  shopCur = l.id;
+  const done = l.items.filter(x => x.done).length, all = l.items.length;
+  const row = x => `<div class="srow ${x.done ? 'done' : ''}" data-id="${x.id}"><button class="ck" role="checkbox" aria-checked="${!!x.done}" aria-label="${esc(x.name)}" onclick="shopCheck('${x.id}')">✓</button>
+    <button class="nm" onclick="shopEdit('${x.id}')">${esc(x.name)}${x.author && x.author !== S.me.name ? `<small>${esc(x.author)}</small>` : ''}</button>
+    <button class="x" aria-label="Видалити ${esc(x.name)}" onclick="shopDel('${x.id}')">✕</button><button class="grip" aria-label="Пересунути ${esc(x.name)}" onpointerdown="shopGrab(event,'${x.id}')" onkeydown="shopKey(event,'${x.id}')">☰</button></div>`;
+  box.innerHTML = `<div class="chips" style="margin-bottom:10px">${lists.map(x => `<button class="chip ${x.id === l.id ? 'on' : ''}" onclick="shopCur='${x.id}';haptic();renderShop()">${esc(x.name)} <small>${x.items.filter(i => i.done).length}/${x.items.length}</small></button>`).join('')}<button class="chip" onclick="shopNew()">＋ Новий</button></div>
+    <div class="card"><div class="shead"><b>${esc(l.name)}</b><button aria-label="Перейменувати список" onclick="shopRename()">✏️</button><button aria-label="Видалити список" onclick="shopDelList()">🗑</button></div>
+      <div class="bar"><i style="display:block;height:100%;border-radius:4px;background:var(--accent);width:${all ? done * 100 / all : 0}%"></i></div>
+      <form class="sadd" onsubmit="shopAdd();return false"><input class="text" id="si" placeholder="Молоко, хліб, яйця…" maxlength="400" enterkeyhint="done" autocomplete="off" value="${esc(shopDraft)}" oninput="shopDraft=this.value"><button aria-label="Додати товар">＋</button></form>
+      ${all ? `<div class="slist">${l.items.map(row).join('')}</div>` : '<div class="empty">Додайте перший товар. Кілька можна через кому.</div>'}
+      ${all ? `<button class="btn" ${done ? '' : 'disabled'} onclick="openBuy()">${done ? `✅ Затвердити покупку · ${done} з ${all}` : 'Відмітьте куплене'}</button>` : ''}
+      ${done && done < all ? '<div class="hintline" style="text-align:center">Невідмічене лишиться у списку</div>' : ''}</div>`;
+  if (focus) { const n = $('#si'); n.focus(); n.setSelectionRange(focus[0], focus[1]); }
+}
+function shopFind(id) { for (const l of S.shop) { const x = l.items.find(i => i.id === id); if (x) return [l, x]; } return []; }
+function shopAdd() {
+  const l = shopList(), text = shopDraft;
+  // «2,5%» не ріжемо: роздільник — кома з пробілом
+  const items = text.split(/,\s+|,$|;|\n/).map(capt).filter(Boolean).map(name => ({ id: newId(), name: name.slice(0, 80) }));
+  if (!l || !items.length) return;
+  shopDraft = ''; haptic();
+  shopSend({ do: 'add', list: l.id, items }, () => items.forEach(x => l.items.push({ id: x.id, name: x.name, done: false, author: S.me.name })))
+    .then(ok => { if (!ok && !shopDraft) { shopDraft = text; renderShop(); } });
+}
+function shopCheck(id) {
+  const [, x] = shopFind(id); if (!x) return;
+  haptic(); const on = !x.done;
+  shopSend({ do: 'check', id, on }, () => { x.done = on; });
+}
+function shopDel(id) {
+  const [l, x] = shopFind(id); if (!x) return;
+  haptic(); shopSend({ do: 'del', id }, () => { l.items = l.items.filter(i => i !== x); });
+}
+/** Перетягування за ☰. Рухаємо сусідів, а не сам рядок: інакше телефон обриває жест. */
+let shopDrag = null;
+function shopGrab(e, id) {
+  if (shopDrag || e.button) return;
+  e.preventDefault();
+  const row = e.currentTarget.closest('.srow'), st = shopDrag = { row, id, y: e.clientY, pid: e.pointerId, moved: false };
+  row.classList.add('drag'); haptic();
+  try { tg && tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (x) {}
+  const box = row.parentNode, near = d => { const n = row[d]; return n && n.classList.contains('srow') ? n : null; };
+  // рамка показує місце, куди товар стане, якщо відпустити зараз
+  const slot = document.createElement('div'); slot.className = 'slot'; box.append(slot);
+  const mark = () => {
+    slot.style.top = row.offsetTop + 'px'; slot.style.height = row.offsetHeight + 'px';
+    row.dataset.pos = 'стане ' + ([...box.querySelectorAll('.srow')].indexOf(row) + 1) + '-м';
+  };
+  const slide = (n, from) => { if (n.animate) n.animate([{ transform: `translateY(${from}px)` }, { transform: 'none' }], { duration: 160, easing: 'ease-out' }); };
+  mark();
+  const move = ev => {
+    if (ev.pointerId !== st.pid) return;
+    const s0 = window.scrollY;
+    if (ev.clientY < 90) window.scrollBy(0, -12); else if (ev.clientY > window.innerHeight - 110) window.scrollBy(0, 12);
+    st.y -= window.scrollY - s0;
+    let dy = ev.clientY - st.y, n;
+    while ((n = near('nextElementSibling')) && dy > n.offsetHeight / 2) { const h = n.offsetHeight; row.before(n); slide(n, row.offsetHeight); st.y += h; dy -= h; st.moved = true; haptic(); mark(); }
+    while ((n = near('previousElementSibling')) && dy < -n.offsetHeight / 2) { const h = n.offsetHeight; row.after(n); slide(n, -row.offsetHeight); st.y -= h; dy += h; st.moved = true; haptic(); mark(); }
+    dy = Math.max(-row.offsetTop - 10, Math.min(box.offsetHeight - row.offsetTop - row.offsetHeight + 10, dy)); // не вилітає за межі списку
+    row.style.transform = `translateY(${dy}px)`;
+  };
+  const end = ev => {
+    if (ev.pointerId !== st.pid) return;
+    window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end);
+    try { tg && tg.enableVerticalSwipes && tg.enableVerticalSwipes(); } catch (x) {}
+    const ids = [...document.querySelectorAll('#shopBox .srow')].map(r => r.dataset.id);
+    shopDrag = null;
+    if (st.moved && ev.type === 'pointerup') shopOrder(ids); else renderShop();
+  };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+}
+function shopOrder(ids) {
+  const l = shopList(); if (!l) return;
+  const pos = x => { const i = ids.indexOf(x.id); return i < 0 ? 1e6 : i; };
+  shopSend({ do: 'order', list: l.id, ids }, () => { l.items.sort((a, b) => pos(a) - pos(b)); });
+}
+function shopKey(e, id) { // те саме з клавіатури
+  const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!d) return;
+  e.preventDefault();
+  const rows = [...document.querySelectorAll('#shopBox .srow')], i = rows.findIndex(r => r.dataset.id === id), o = rows[i + d];
+  if (!o) return;
+  const ids = rows.map(r => r.dataset.id); ids.splice(i + d, 0, ids.splice(i, 1)[0]);
+  shopOrder(ids);
+  const g = document.querySelector(`#shopBox [data-id="${id}"] .grip`); if (g) g.focus();
+}
+/** Маленьке вікно з одним полем: новий список, перейменування, правка товару. */
+let askDone = null;
+function askName(title, value, max, btn, fn, extra) {
+  askDone = () => { const v = capt($('#an').value); if (!v) return; closeSheet(); fn(v); };
+  openSheet(`<h2>${title}</h2><form onsubmit="askDone();return false"><input class="text" id="an" maxlength="${max}" autocomplete="off" placeholder="Назва" value="${esc(value)}"><button class="btn">${btn}</button></form>${extra || ''}`);
+  setTimeout(() => { const a = $('#an'); if (a) a.focus(); }, 280);
+}
+function shopNew() {
+  haptic();
+  askName('🛒 Новий список', S.shop.length ? '' : 'Продукти', 40, 'Створити', name => {
+    const id = newId(); shopCur = id;
+    shopSend({ do: 'newlist', list: id, name }, () => S.shop.push({ id, name, author: S.me.name, items: [] }));
+  }, '<div class="hintline">Список побачать усі учасники чату</div>');
+}
+function shopRename() {
+  const id = shopList().id;
+  askName('Назва списку', shopList().name, 40, 'Зберегти', name => { const l = S.shop.find(x => x.id === id); if (l) shopSend({ do: 'rename', list: id, name }, () => { l.name = name; }); });
+}
+function shopEdit(id) {
+  const [, x] = shopFind(id); if (!x) return;
+  haptic();
+  askName('Змінити товар', x.name, 80, 'Зберегти', name => { const it = shopFind(id)[1]; if (it) shopSend({ do: 'edit', id, name }, () => { it.name = name; }); },
+    `<button class="btn danger" style="margin-top:8px" onclick="closeSheet();shopDel('${id}')">Видалити зі списку</button>`);
+}
+async function shopDelList() {
+  const l = shopList();
+  if (!(await confirmBox('Видалити список «' + l.name + '» для всіх учасників?'))) return;
+  shopSend({ do: 'dellist', list: l.id }, () => { S.shop = S.shop.filter(x => x.id !== l.id); });
+}
+
+// --- затвердження покупки ---
+// «Загальна сума» — одним записом за все відмічене; «Окремо» — товар за товаром, доки не пройдемо всі.
+function openBuy() {
+  const l = shopList(), items = l.items.filter(x => x.done).map(x => ({ id: x.id, name: x.name }));
+  if (!items.length) return;
+  const old = C && C.list === l.id ? C : {};
+  C = Object.assign({ mode: 'total', total: '', cat: S.cats.includes('Продукти') ? 'Продукти' : (S.cats[0] || 'Інше'), src: 'fund', method: 'card', pick: '', newCat: false, paid: 0, count: 0, batch: newId() }, old, { list: l.id, name: l.name, items });
+  buyPickFix();
+  haptic(); renderBuy(); openSheet(null);
+}
+function buyPickFix() { if (!C.items.some(x => x.id === C.pick)) C.pick = C.items.length ? C.items[0].id : ''; }
+const buyEach = () => C.mode === 'each';
+const buyItem = () => C.items.find(x => x.id === C.pick);
+const buyRaw = () => buyEach() ? shopPrices[C.pick] || '' : C.total;
+const buyCat = () => buyEach() ? shopItemCats[C.pick] || C.cat : C.cat;
+function buySetRaw(v) { if (buyEach()) shopPrices[C.pick] = v; else C.total = v; buyChk(); }
+function buySetCat(c) { if (buyEach()) shopItemCats[C.pick] = c; else C.cat = c; C.newCat = false; haptic(); renderBuy(); }
+function setC(k, v) { C[k] = v; haptic(); renderBuy(); }
+function buySeg(name, opts) {
+  return `<div class="seg">${opts.map(([v, t, sub]) => `<button type="button" class="${C[name] === v ? 'on' : ''}" onclick="setC('${name}','${v}')">${t}${sub ? `<small>${sub}</small>` : ''}</button>`).join('')}</div>`;
+}
+function renderBuy() {
+  const w = meM().wallet, f = S.fund, b = C.src === 'own' ? w : f, cat = buyCat();
+  let h = `<h2>✅ Покупка · ${esc(C.name)}</h2>${buySeg('mode', [['total', 'Загальна сума'], ['each', 'Окремо']])}`;
+  if (buyEach()) {
+    h += `<div class="field"><label>Оберіть товар · лишилось ${C.items.length}</label>${C.items.map(x => `<button class="bpick ${x.id === C.pick ? 'on' : ''}" role="radio" aria-checked="${x.id === C.pick}" onclick="setC('pick','${x.id}')"><i></i><span>${esc(x.name)}</span></button>`).join('')}
+      ${C.count ? `<div class="hintline">Уже списано: ${fmt(C.paid)} · товарів: ${C.count}</div>` : ''}</div>`;
+  } else h += `<div class="hintline">${esc(C.items.map(x => x.name).join(', '))}</div>`;
+  const cats = `<div class="field"><label>Категорія</label><div class="chips wrapc">${S.cats.map(c => `<button class="chip ${cat === c ? 'on' : ''}" onclick="buySetCat(${esc(JSON.stringify(c))})">${esc(c)}</button>`).join('')}<button class="chip ${C.newCat ? 'on' : ''}" onclick="setC('newCat',!C.newCat)">＋ Нова</button></div>
+    ${C.newCat ? '<div style="display:flex;gap:8px;margin-top:8px"><input class="text" id="bnc" placeholder="Назва категорії" maxlength="40"><button class="chip on" onclick="buyAddCat()">Додати</button></div>' : ''}</div>`;
+  const amount = `<div class="field"><label>${buyEach() ? 'Скільки коштує: ' + esc(buyItem().name) : 'Сума за все'}</label><div class="amount"><input id="bamt" inputmode="decimal" placeholder="0" autocomplete="off" value="${esc(buyRaw())}" oninput="buySetRaw(this.value)"><span>${esc(S.currency)}</span></div></div>`;
+  h += buyEach() ? cats + amount : amount + cats;
+  h += `<div class="field"><label>Звідки гроші</label>${buySeg('src', [['fund', '🏦 Каса', fmt(sum(f))], ['own', '👛 Моя ЗП', fmt(w.rest)]])}</div>
+    <div class="field"><label>Чим платили</label>${buySeg('method', [['card', '💳 Картка', fmt(b.card)], ['cash', '💵 Готівка', fmt(b.cash)]])}</div>
+    <button class="btn" id="bsave" onclick="submitBuy()"></button>`;
+  $('#sheetBody').innerHTML = h;
+  buyChk();
+}
+function buyChk() {
+  const b = $('#bsave'); if (!b) return;
+  const t = parseAmount(buyRaw());
+  b.disabled = !t || busy;
+  b.textContent = busy ? 'Зберігаю…' : !t ? 'Вкажіть суму' : buyEach() ? 'Списати ' + fmt(t) + ' · ' + buyItem().name : 'Затвердити ' + fmt(t);
+}
+async function buyAddCat() {
+  const name = ($('#bnc').value || '').trim();
+  if (!name || busy) return;
+  try { const d = await api('addcat', { name }); setState(d.state); if (C) buySetCat(d.category); }
+  catch (e) { haptic('err'); toast('❌ ' + e.message); }
+}
+async function submitBuy() {
+  const total = parseAmount(buyRaw());
+  if (busy || !total) return;
+  busy = true;
+  $('#sheetBody').inert = true; // поки зберігаємо, вибір не змінюється
+  buyChk();
+  const c = C, each = buyEach(), items = each ? [buyItem()] : c.items;
+  try {
+    await shopChain; // спершу дочекатися відміток, які ще надсилаються
+    const d = await api('shop', { do: 'checkout', batch: c.batch, list: c.list, mode: each ? 'items' : 'total', total, category: buyCat(), src: c.src, method: c.method,
+      items: items.map(x => ({ id: x.id, price: total })) });
+    c.items = c.items.filter(x => !items.includes(x));
+    c.paid += total; c.count += items.length;
+    items.forEach(x => { delete shopPrices[x.id]; delete shopItemCats[x.id]; });
+    shopVer++; setState(d.state); haptic('ok');
+    toast('✅ Записано ' + fmt(d.total) + (c.items.length ? ' · лишилось: ' + c.items.length : d.left ? ' · ще у списку: ' + d.left : ' · список закрито'));
+  } catch (e) {
+    haptic('err'); toast('❌ ' + e.message);
+    await shopSync(); // хтось міг уже змінити список
+    const l = S.shop.find(x => x.id === c.list);
+    c.items = c.items.filter(x => l && l.items.some(i => i.id === x.id && i.done));
+  }
+  busy = false; $('#sheetBody').inert = false;
+  render();
+  if (!c.items.length) { C = null; closeSheet(); return; }
+  buyPickFix(); renderBuy();
+  if ($('#sheet').classList.contains('on')) $('#sheet').scrollTop = 0;
 }
 
 // ---------- аркуш і навігація ----------
@@ -902,7 +1175,9 @@ function demoInit() {
     if (d === 20) add(d, 'save', 500000, 'card', { pot: 'Відпустка' });
     if (d === 10) add(d, 'transfer', 300000, 'cash', { to: 'card' });
   }
-  D = { members, cats, ops };
+  const it = (id, name, done, author) => ({ id, name, done, author });
+  const shop = [{ id: 'demolist1', name: 'Продукти', author: 'Марія', items: [it('demoitem1', 'Молоко 2,5%', false, 'Марія'), it('demoitem2', 'Хліб', true, 'Андрій'), it('demoitem3', 'Яйця', true, 'Марія'), it('demoitem4', 'Порошок для прання', true, 'Андрій')] }];
+  D = { members, cats, ops, shop };
 }
 function demoState() {
   const fund = { cash: 0, card: 0 }, pots = {}, mk = dkey(new Date()).slice(0, 7);
@@ -922,7 +1197,7 @@ function demoState() {
     else if (o.kind === 'transfer') { fund[m] -= o.amount; fund[o.to] += o.amount; }
   });
   ms.forEach(x => { x.wallet.rest = x.wallet.paid - x.wallet.spent - x.wallet.given; x.restMonth = Math.max(x.rate - x.paidMonth, 0); });
-  return { me: { id: 1, name: 'Андрій' }, currency: 'грн', bot: 'demo_bot', sheetUrl: 'https://docs.google.com/spreadsheets', cats: D.cats.slice(), fund, pots, members: ms, ops: D.ops.slice() };
+  return { me: { id: 1, name: 'Андрій' }, currency: 'грн', bot: 'demo_bot', sheetUrl: 'https://docs.google.com/spreadsheets', cats: D.cats.slice(), shop: JSON.parse(JSON.stringify(D.shop)), fund, pots, members: ms, ops: D.ops.slice() };
 }
 async function demoApi(action, b) {
   if (!D) demoInit();
@@ -935,6 +1210,29 @@ async function demoApi(action, b) {
     res = { id, msg: '#' + id + ' ' + KIND[b.kind].t + ' ' + fmt(b.amount) };
   } else if (action === 'cancel') { D.ops = D.ops.filter(o => o[0] !== b.id); res = { msg: 'ok' }; }
   else if (action === 'addcat') { const n = b.name.charAt(0).toUpperCase() + b.name.slice(1); if (!D.cats.includes(n)) D.cats.push(n); res = { category: n }; }
+  else if (action === 'shopget') return { shop: JSON.parse(JSON.stringify(D.shop)) };
+  else if (action === 'shop') {
+    const l = D.shop.find(x => x.id === b.list), it = D.shop.flatMap(x => x.items).find(x => x.id === b.id);
+    const mk = x => ({ id: x.id, name: x.name, done: false, author: 'Андрій' });
+    if (b.do === 'checkout') {
+      const g = {};
+      if (b.mode === 'total') g[b.category] = b.total; else b.items.forEach(x => { const c = b.split ? x.category : b.category; g[c] = (g[c] || 0) + x.price; });
+      let id = Math.max(0, ...D.ops.map(o => o[0])), total = 0;
+      Object.keys(g).filter(c => g[c]).forEach(c => { total += g[c]; D.ops.push([++id, Date.now(), b.src === 'own' ? 'own' : 'expense', g[c], b.method, '', c, b.src === 'own' ? 'Андрій' : '', '', '🛒 ' + l.name, 'Андрій', 1]); });
+      l.items = l.items.filter(x => !b.items.some(y => y.id === x.id));
+      if (!l.items.length) D.shop = D.shop.filter(x => x !== l);
+      return { total, left: l.items.length, state: demoState() };
+    }
+    if (b.do === 'newlist') D.shop.push({ id: b.list, name: b.name, author: 'Андрій', items: [] });
+    else if (b.do === 'rename') l.name = b.name;
+    else if (b.do === 'dellist') D.shop = D.shop.filter(x => x !== l);
+    else if (b.do === 'add') l.items.push(...b.items.map(mk));
+    else if (b.do === 'order') l.items.sort((x, y) => b.ids.indexOf(x.id) - b.ids.indexOf(y.id));
+    else if (b.do === 'edit') it.name = b.name;
+    else if (b.do === 'check') it.done = b.on;
+    else if (b.do === 'del') D.shop.forEach(x => { x.items = x.items.filter(i => i !== it); });
+    return { shop: JSON.parse(JSON.stringify(D.shop)) };
+  }
   res.state = demoState();
   return res;
 }
